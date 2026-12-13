@@ -1,0 +1,1474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a lab test — HealthyLife labs.in</title>
+<link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+<style>
+@font-face { font-family: 'Inter'; src: url(assets/fonts/inter-latin.woff2) format('woff2'); font-weight: 400 700; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; src: url(assets/fonts/inter-latin-ext.woff2) format('woff2'); font-weight: 400 700; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url(assets/fonts/plus-jakarta-sans-latin.woff2) format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url(assets/fonts/plus-jakarta-sans-latin-ext.woff2) format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --head: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --grn: #0B6E70;
+  --mint: #B9E9D8;
+  --sand: #F5F8F5;
+  --paper: #EEF4F1;
+  --card: #FFFFFF;
+  --acc: #087E80;
+  --acc-soft: rgba(8, 126, 128, .12);
+  --ink: #182B2D;
+  --dark: #102F35;
+  --lt: #E6F1EE;
+  --grey: #586A6D;
+  --pri: #087E80;
+  --pri-d: #066769;
+  --line-h: #E1E9E6;
+  --line: rgba(16, 47, 53, .12);
+  --line-2: rgba(16, 47, 53, .2);
+  --ok: #087E80;
+  --err: #B0413A;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+
+html { background: var(--sand); }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color: var(--ink);
+  background: var(--sand);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+
+:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 3px;
+}
+
+/* Header (matches the home page) */
+.top { position: sticky; top: 0; z-index: 50; background: #fff; box-shadow: 0 1px 0 var(--line-h); }
+.top .hrow { max-width: 1240px; margin: 0 auto; padding: 0 40px; display: flex; align-items: center; gap: 24px; height: 72px; }
+.logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.logo svg { width: 38px; height: 38px; display: block; }
+.logo .lnm { font-weight: 700; font-size: 21px; letter-spacing: -.02em; line-height: 1; color: var(--ink); }
+.logo .lnm span { color: var(--pri); font-weight: 600; }
+.logo small { display: block; font-size: 12px; color: var(--grey); font-weight: 500; margin-top: 3px; }
+.top .hacts { margin-left: auto; display: flex; align-items: center; gap: 20px; font-size: 15px; font-weight: 500; }
+.top .hacts a:hover { color: var(--pri); }
+.top .hacts .hbtn { background: var(--pri); color: #fff; font-weight: 600; padding: 11px 20px; border-radius: 10px; white-space: nowrap; }
+.top .hacts .hbtn:hover { background: var(--pri-d); color: #fff; }
+/* WhatsApp contact */
+.top .hacts .wa { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; color: #fff; background: #1F9D55; padding: 11px 16px; border-radius: 10px; white-space: nowrap; transition: background .2s; }
+.top .hacts .wa:hover { background: #17813F; color: #fff; }
+
+.cats { background: var(--pri); }
+.cats ul { list-style: none; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; height: 48px; align-items: center; max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+.cats ul::-webkit-scrollbar { display: none; }
+.cats a { display: block; color: #fff; font-weight: 500; font-size: 15px; padding: 8px 12px; border-radius: 8px; white-space: nowrap; }
+.cats a:hover { background: rgba(255, 255, 255, .14); }
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 48px 40px 80px;
+}
+
+/* Header */
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+.head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 32px;
+  margin-bottom: 44px;
+}
+.head h1 {
+  margin-top: 18px;
+  font-size: clamp(40px, 5.4vw, 72px);
+  line-height: 1;
+  letter-spacing: -.035em;
+}
+.head h1 span { display: block; }
+.head h1 .l1 { font-weight: 300; color: #647578; }
+.head h1 .l2 { font-weight: 700; color: var(--ink); font-family: var(--head); letter-spacing: -.04em; }
+.panel h2, .done-v h2, .logo .lnm, .cats a, .top .hacts .wa, .top .hacts .hbtn { font-family: var(--head); }
+.panel h2 .soft, .done-v h2 .l1 { font-family: 'Inter', system-ui, sans-serif; }
+.head p.lede {
+  margin-top: 20px;
+  max-width: 420px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--grey);
+}
+
+.tabs {
+  display: inline-flex;
+  background: rgba(16, 47, 53, .06);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px;
+  font-size: 13px;
+}
+.tabs button {
+  padding: 9px 18px;
+  border-radius: 999px;
+  color: var(--grey);
+  transition: background .25s, color .25s;
+}
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--sand); }
+.tabs .n {
+  display: inline-block;
+  min-width: 18px;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--acc-soft);
+  color: var(--acc);
+  font-size: 12px;
+  text-align: center;
+}
+.tabs button[aria-selected="true"] .n { background: rgba(230, 241, 238, .16); color: var(--sand); }
+
+/* Layout */
+.dash {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 28px;
+  align-items: start;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+}
+
+/* Step rail */
+.steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.steps button {
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px 12px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(238, 244, 241, .5);
+  transition: background .3s, border-color .3s, opacity .3s;
+}
+.steps button:disabled { cursor: default; opacity: .55; }
+.steps .k { display: block; font-size: 12px; letter-spacing: .2em; color: var(--grey); }
+.steps .t { display: block; margin-top: 4px; font-size: 14px; font-weight: 500; }
+.steps .bar { display: block; height: 2px; margin-top: 12px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.steps .bar i { display: block; height: 100%; width: 0; background: var(--acc); transition: width .5s var(--ease); }
+.steps li.done .bar i, .steps li.cur .bar i { width: 100%; }
+.steps li.cur button { background: var(--card); border-color: var(--line-2); }
+.steps li.done .k { color: var(--acc); }
+
+.panel { padding: 28px; }
+.panel[hidden] { display: none; }
+.panel h2 {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -.02em;
+}
+.panel h2 .soft { font-weight: 300; color: #647578; }
+.panel .sub { margin-top: 6px; font-size: 13.5px; color: var(--grey); line-height: 1.5; }
+
+/* Step 1: tests */
+.search {
+  position: relative;
+  margin-top: 22px;
+}
+.search svg {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--grey);
+}
+.search input {
+  width: 100%;
+  padding: 15px 18px 15px 46px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--paper);
+  font-size: 15px;
+  outline: none;
+  transition: border-color .25s, background .25s;
+}
+.search input:focus { border-color: var(--acc); background: #F8FBF9; }
+.search input::placeholder { color: #8FA0A2; }
+
+.chips {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  color: #4A5C5F;
+  background: transparent;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.chip:hover { border-color: var(--line-2); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--sand); border-color: var(--ink); }
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 22px 2px 8px;
+  font-size: 12px;
+  color: var(--grey);
+}
+.meta b { color: var(--ink); font-weight: 500; }
+
+.list { list-style: none; border-top: 1px solid var(--line); }
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 2px;
+  border-bottom: 1px solid var(--line);
+}
+.row .nm { font-size: 14.5px; line-height: 1.35; }
+.row .tag { display: block; margin-top: 3px; font-size: 12px; color: var(--grey); }
+.row .pr { font-size: 14px; font-variant-numeric: tabular-nums; color: #4A5C5F; }
+.add {
+  min-width: 86px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.add:hover { border-color: var(--ink); }
+.add[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: #F8FBF9; }
+
+.more {
+  display: block;
+  margin: 18px auto 0;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  font-size: 13px;
+}
+.empty { padding: 40px 0; text-align: center; color: var(--grey); font-size: 14px; }
+
+/* Forms */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 18px;
+  margin-top: 24px;
+}
+.field { display: flex; flex-direction: column; gap: 7px; }
+.field.full { grid-column: 1 / -1; }
+.field label, .field .lbl { font-size: 12px; letter-spacing: .04em; color: #4A5C5F; }
+.field .opt { color: var(--grey); }
+.field input, .field textarea {
+  padding: 13px 15px;
+  border-radius: 14px;
+  border: 1px solid var(--line-2);
+  background: var(--paper);
+  font-size: 14.5px;
+  outline: none;
+  transition: border-color .2s, background .2s;
+  resize: vertical;
+  font-family: inherit;
+}
+.field input:focus, .field textarea:focus { border-color: var(--acc); background: #F8FBF9; }
+.field.bad input, .field.bad textarea { border-color: var(--err); }
+.field .err { font-size: 12px; color: var(--err); min-height: 0; display: none; }
+.field.bad .err { display: block; }
+
+.seg {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.seg button {
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  font-size: 13.5px;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.seg button[aria-checked="true"] { background: var(--ink); color: var(--sand); border-color: var(--ink); }
+
+/* Step 3: collection & slot */
+.opts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 22px;
+}
+.opt-card {
+  text-align: left;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid var(--line-2);
+  background: var(--paper);
+  transition: border-color .2s, background .2s, box-shadow .2s;
+}
+.opt-card .ot { display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 500; }
+.opt-card .od { margin-top: 6px; font-size: 12.5px; color: var(--grey); line-height: 1.45; }
+.opt-card .dot {
+  width: 16px; height: 16px; border-radius: 50%;
+  border: 1.5px solid var(--line-2);
+  display: grid; place-items: center;
+}
+.opt-card[aria-checked="true"] { border-color: var(--acc); background: #F8FBF9; box-shadow: 0 0 0 3px var(--acc-soft); }
+.opt-card[aria-checked="true"] .dot { border-color: var(--acc); }
+.opt-card[aria-checked="true"] .dot::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--acc); }
+
+.sec-l {
+  margin-top: 28px;
+  font-size: 12px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.day {
+  padding: 12px 6px;
+  border-radius: 16px;
+  border: 1px solid var(--line-2);
+  background: var(--paper);
+  text-align: center;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.day .dw { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); }
+.day .dn { display: block; margin-top: 4px; font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
+.day .dm { display: block; font-size: 12px; color: var(--grey); }
+.day[aria-checked="true"] { background: var(--ink); color: var(--sand); border-color: var(--ink); }
+.day[aria-checked="true"] .dw, .day[aria-checked="true"] .dm { color: rgba(225, 233, 230, .7); }
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.slot {
+  padding: 12px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--paper);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.slot[aria-checked="true"] { background: var(--ink); color: var(--sand); border-color: var(--ink); }
+.slot:disabled { opacity: .38; cursor: not-allowed; text-decoration: line-through; }
+
+.note {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: var(--acc-soft);
+  color: #0A5F61;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.note[hidden] { display: none; }
+
+/* Step 4: review */
+.rev { margin-top: 22px; display: grid; gap: 12px; }
+.rev-b {
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.rev-b .rh { display: flex; justify-content: space-between; align-items: baseline; }
+.rev-b .rh span { font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: var(--grey); }
+.rev-b .rh button { font-size: 12.5px; color: var(--acc); }
+.rev-b .rv { margin-top: 8px; font-size: 14.5px; line-height: 1.55; }
+.rev-b .rv .m { color: var(--grey); }
+
+/* Summary */
+.summary {
+  position: sticky;
+  top: 90px;
+  padding: 24px;
+  background: var(--dark);
+  color: var(--lt);
+  border: 0;
+}
+.summary .eyebrow { color: rgba(230, 241, 238, .55); }
+.summary h3 { margin-top: 10px; font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
+.sel { list-style: none; margin-top: 18px; max-height: 280px; overflow: auto; }
+.sel li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(230, 241, 238, .1);
+  font-size: 13px;
+}
+.sel li .p { color: rgba(230, 241, 238, .7); font-variant-numeric: tabular-nums; }
+.sel li button {
+  width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center;
+  color: rgba(230, 241, 238, .55);
+  transition: background .2s, color .2s;
+}
+.sel li button:hover { background: rgba(230, 241, 238, .1); color: var(--lt); }
+.sel-empty { margin-top: 18px; font-size: 13px; line-height: 1.5; color: rgba(230, 241, 238, .55); }
+.kv { margin-top: 16px; display: grid; gap: 8px; font-size: 13px; }
+.kv div { display: flex; justify-content: space-between; gap: 12px; }
+.kv dt { color: rgba(230, 241, 238, .55); }
+.kv dd { text-align: right; }
+.total.has-off { flex-direction: column; align-items: stretch; gap: 6px; }
+.amt { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.amt s { font-size: 16px; color: rgba(230, 241, 238, .5); text-decoration-thickness: 1.5px; font-variant-numeric: tabular-nums; }
+.amt em { font-style: normal; font-size: 14px; font-weight: 600; color: var(--mint); letter-spacing: .01em; }
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(230, 241, 238, .16);
+}
+.total span { font-size: 13px; color: rgba(230, 241, 238, .7); }
+.total b { font-size: 28px; font-weight: 500; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.primary {
+  width: 100%;
+  margin-top: 18px;
+  padding: 15px 20px;
+  border-radius: 999px;
+  background: var(--lt);
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 14.5px;
+  transition: transform .2s var(--ease), opacity .2s, background .2s;
+}
+.primary:hover:not(:disabled) { transform: translateY(-1px); background: #fff; }
+.primary:disabled { opacity: .35; cursor: not-allowed; }
+.back {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px;
+  font-size: 13px;
+  color: rgba(230, 241, 238, .65);
+}
+.back[hidden] { display: none; }
+.hint { margin-top: 12px; font-size: 12px; line-height: 1.5; color: rgba(230, 241, 238, .5); text-align: center; }
+
+/* Confirmation */
+.done-v { padding: 44px 36px; text-align: left; }
+.done-v .tick {
+  width: 54px; height: 54px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--acc); color: #F8FBF9;
+}
+.done-v h2 { margin-top: 24px; font-size: clamp(32px, 4vw, 48px); line-height: 1.02; letter-spacing: -.03em; }
+.done-v h2 span { display: block; }
+.done-v h2 .l1 { font-weight: 300; color: #647578; }
+.done-v h2 .l2 { font-weight: 500; }
+.done-v .id {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px dashed var(--line-2);
+  font-size: 13px;
+  letter-spacing: .08em;
+  font-variant-numeric: tabular-nums;
+}
+.done-v .rv { margin-top: 18px; font-size: 14.5px; line-height: 1.6; color: #4A5C5F; max-width: 560px; }
+.acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+.btn {
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+  border: 1px solid var(--line-2);
+}
+.btn.dark { background: var(--ink); color: var(--sand); border-color: var(--ink); }
+
+/* My bookings */
+.bk-list { display: grid; gap: 12px; }
+.bk {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 22px;
+  align-items: center;
+  padding: 20px 22px;
+}
+.bk .date {
+  width: 64px;
+  text-align: center;
+  padding: 10px 0;
+  border-radius: 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.bk .date b { display: block; font-size: 22px; font-weight: 500; }
+.bk .date span { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); }
+.bk .bt { font-size: 15px; font-weight: 500; }
+.bk .bm { margin-top: 4px; font-size: 13px; color: var(--grey); line-height: 1.5; }
+.bk .br { text-align: right; }
+.bk .br b { display: block; font-size: 17px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.status {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: rgba(8, 126, 128, .14);
+  color: var(--ok);
+}
+.status.x { background: rgba(16, 47, 53, .08); color: var(--grey); }
+.bk .cx-note { display: block; max-width: 210px; margin: 8px 0 0 auto; font-size: 12px; line-height: 1.4; color: var(--grey); }
+.bk.cancelled { opacity: .6; }
+.none { padding: 56px 28px; text-align: center; }
+.none p { color: var(--grey); font-size: 14px; margin-top: 8px; }
+
+.foot {
+  margin-top: 56px;
+  font-size: 12px;
+  color: var(--grey);
+  line-height: 1.6;
+  max-width: 640px;
+}
+
+/* Reveal */
+.fade { opacity: 0; transform: translateY(14px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.fade.in { opacity: 1; transform: none; }
+
+/* Mobile */
+@media (max-width: 900px) {
+  .wrap { padding: 28px 18px 140px; }
+  .top .hrow, .cats ul { padding: 0 16px; }
+  .top .hrow { height: 64px; gap: 12px; }
+  .logo svg { width: 32px; height: 32px; }
+  .logo .lnm { font-size: 18px; }
+  .logo small { display: none; }
+  .top .hacts { gap: 14px; font-size: 14px; }
+  .top .hacts .hbtn { padding: 9px 14px; }
+  .top .hacts .wa { padding: 9px; }
+  .top .hacts .wa span { display: none; }
+  .cats a { font-size: 14px; padding: 8px 10px; }
+  .head { grid-template-columns: 1fr; gap: 22px; margin-bottom: 28px; }
+  .dash { grid-template-columns: minmax(0, 1fr); }
+  .panel { padding: 20px; }
+  .steps { gap: 6px; }
+  .steps button { padding: 10px 10px 9px; }
+  .steps .t { font-size: 12px; }
+  .grid, .opts { grid-template-columns: 1fr; }
+  .days { grid-template-columns: repeat(7, 74px); overflow-x: auto; scrollbar-width: none; }
+  .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
+  .row .pr { grid-row: 2; font-size: 13px; }
+  .row .add { grid-row: 1 / span 2; grid-column: 2; }
+  .summary {
+    position: fixed;
+    left: 10px; right: 10px; bottom: 10px; top: auto;
+    z-index: 40;
+    padding: 14px 14px 14px 20px;
+    border-radius: 22px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 14px;
+    box-shadow: 0 18px 40px rgba(11, 35, 40, .28);
+  }
+  .summary .eyebrow, .summary h3, .summary .sel, .summary .sel-empty, .summary .kv, .summary .hint { display: none; }
+  .summary .total { margin: 0; padding: 0; border: 0; flex-direction: column; gap: 2px; }
+  .summary .total b { font-size: 20px; }
+  .summary .total.has-off { gap: 2px; }
+  .summary .amt { gap: 2px 7px; }
+  .summary .amt s { font-size: 12px; }
+  .summary .amt em { font-size: 12px; }
+  .summary .primary { width: auto; margin: 0; padding: 13px 20px; grid-column: 2; grid-row: 1; }
+  .summary .back { grid-column: 1 / -1; margin: 0; padding: 4px 0 0; text-align: left; }
+  .is-done .summary { display: none; }
+  .bk { grid-template-columns: auto minmax(0, 1fr); }
+  .bk .br { grid-column: 1 / -1; text-align: left; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .bk .br b { display: inline; }
+  .bk .cx-note, .bk .status { margin: 0; }
+}
+
+@media (max-width: 480px) {
+  .top .hacts > a:first-child { display: none; }
+  .top .hacts { gap: 8px; }
+  .logo { gap: 8px; }
+  .logo .lnm { font-size: 17px; }
+}
+@media (max-width: 370px) {
+  .logo svg { width: 28px; height: 28px; }
+  .logo .lnm { font-size: 15px; }
+  .top .hacts .hbtn { padding: 9px 10px; font-size: 13.5px; }
+  .top .hacts .wa { padding: 8px; }
+  .top .hrow { gap: 8px; padding: 0 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade { opacity: 1; transform: none; transition: none; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="hrow">
+    <a class="logo" href="index.html" aria-label="HealthyLife labs.in home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#102F35"/><path d="M32 48C19 39 14 32.5 14 26.2 14 21 18 17 23 17c3.9 0 6.9 2.2 9 5.4 2.1-3.2 5.1-5.4 9-5.4 5 0 9 4 9 9.2C50 32.5 45 39 32 48Z" fill="#B9E9D8"/><path d="M19.5 30h7l2.5-5 4 9 2.5-4h9" fill="none" stroke="#102F35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><div class="lnm">HealthyLife <span>labs.in</span></div><small>Kyuki baat Accuracy ki hai</small></div>
+    </a>
+    <div class="hacts">
+      <a href="index.html">Home</a>
+      <a class="wa" href="https://wa.me/917249703817?text=Hello%20Healthylife%20Lab%2C%20I%20have%20a%20question" target="_blank" rel="noopener" aria-label="Contact us on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg><span>Contact us</span></a>
+      <a class="hbtn" href="book.html#mine" id="hdrMine">My bookings</a>
+    </div>
+  </div>
+  <nav class="cats" aria-label="Test categories">
+    <ul>
+      <li><a href="index.html#packages">Health packages</a></li>
+      <li><a href="index.html?cat=heart#tests">Heart</a></li>
+      <li><a href="index.html?cat=thyroid#tests">Thyroid</a></li>
+      <li><a href="index.html?cat=diabetes#tests">Diabetes</a></li>
+      <li><a href="index.html?cat=liver#tests">Liver</a></li>
+      <li><a href="index.html?cat=kidney#tests">Kidney</a></li>
+      <li><a href="index.html?cat=vitamins#tests">Vitamins</a></li>
+      <li><a href="index.html?cat=hormones#tests">Hormones</a></li>
+      <li><a href="index.html?cat=pregnancy#tests">Pregnancy</a></li>
+      <li><a href="index.html?cat=fever#tests">Fever</a></li>
+      <li><a href="index.html?cat=allergy#tests">Allergy</a></li>
+      <li><a href="index.html?cat=cancer#tests">Cancer markers</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="wrap">
+
+  <header class="head fade">
+    <div>
+      <p class="eyebrow">Lab tests &nbsp;·&nbsp; Home or lab collection</p>
+      <h1><span class="l1">Book a test</span><span class="l2">in four calm steps —</span></h1>
+      <p class="lede">Choose from <span id="countAll">3,000+</span> tests, tell us who it's for, and pick a slot that suits you.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Booking views">
+      <button role="tab" id="tabNew" aria-selected="true" aria-controls="viewNew">New booking</button>
+      <button role="tab" id="tabMine" aria-selected="false" aria-controls="viewMine">My bookings<span class="n" id="mineCount">0</span></button>
+    </div>
+  </header>
+
+  <!-- New booking -->
+  <section id="viewNew" role="tabpanel" aria-labelledby="tabNew">
+    <div class="dash">
+      <div class="fade">
+        <ol class="steps" id="steps" aria-label="Booking steps">
+          <li data-s="1"><button type="button"><span class="k">01</span><span class="t">Tests</span><span class="bar"><i></i></span></button></li>
+          <li data-s="2"><button type="button"><span class="k">02</span><span class="t">Patient</span><span class="bar"><i></i></span></button></li>
+          <li data-s="3"><button type="button"><span class="k">03</span><span class="t">Slot</span><span class="bar"><i></i></span></button></li>
+          <li data-s="4"><button type="button"><span class="k">04</span><span class="t">Review</span><span class="bar"><i></i></span></button></li>
+        </ol>
+
+        <!-- Step 1 -->
+        <div class="card panel" data-panel="1">
+          <h2>Choose your tests <span class="soft">— add one or several</span></h2>
+          <p class="sub">Search by test name, or browse a category.</p>
+          <div class="search">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.25" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <input id="q" type="search" placeholder="Search tests — e.g. thyroid, vitamin D, HbA1c" autocomplete="off" aria-label="Search tests">
+          </div>
+          <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+          <div class="meta"><span id="resLabel" aria-live="polite"></span><span id="selLabel"></span></div>
+          <ul class="list" id="list"></ul>
+          <button class="more" id="more" type="button" hidden>Show more tests</button>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="card panel" data-panel="2" hidden>
+          <h2>Who is the test for? <span class="soft">— patient details</span></h2>
+          <p class="sub">We use these to label the sample and reach you about your booking.</p>
+          <form class="grid" id="pForm" novalidate>
+            <div class="field full" data-f="name">
+              <label for="fName">Full name</label>
+              <input id="fName" autocomplete="name" placeholder="As it should appear on the report">
+              <span class="err">Please enter the patient's full name.</span>
+            </div>
+            <div class="field" data-f="age">
+              <label for="fAge">Age</label>
+              <input id="fAge" inputmode="numeric" maxlength="3" placeholder="Years">
+              <span class="err">Enter an age between 0 and 120.</span>
+            </div>
+            <div class="field" data-f="gender">
+              <span class="lbl" id="gLbl">Gender</span>
+              <div class="seg" id="fGender" role="radiogroup" aria-labelledby="gLbl">
+                <button type="button" role="radio" aria-checked="false" data-v="Female">Female</button>
+                <button type="button" role="radio" aria-checked="false" data-v="Male">Male</button>
+                <button type="button" role="radio" aria-checked="false" data-v="Other">Other</button>
+              </div>
+              <span class="err">Please choose one.</span>
+            </div>
+            <div class="field" data-f="phone">
+              <label for="fPhone">Mobile number</label>
+              <input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile">
+              <span class="err">Enter a valid 10-digit mobile number.</span>
+            </div>
+            <div class="field" data-f="email">
+              <label for="fEmail">Email <span class="opt">(optional)</span></label>
+              <input id="fEmail" type="email" autocomplete="email" placeholder="For the report copy">
+              <span class="err">That email doesn't look right.</span>
+            </div>
+          </form>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="card panel" data-panel="3" hidden>
+          <h2>Collection & slot <span class="soft">— when and where</span></h2>
+          <p class="sub">Pick home collection or a lab visit, then a day and time.</p>
+          <div class="opts" role="radiogroup" aria-label="Collection type" id="mode">
+            <button type="button" class="opt-card" role="radio" aria-checked="true" data-v="home">
+              <span class="ot">Home collection <span class="dot"></span></span>
+              <span class="od">A phlebotomist visits your address to collect the sample.</span>
+            </button>
+            <button type="button" class="opt-card" role="radio" aria-checked="false" data-v="lab">
+              <span class="ot">Visit the lab <span class="dot"></span></span>
+              <span class="od">Walk in at your chosen slot, with no waiting in line.</span>
+            </button>
+          </div>
+          <div class="grid" id="addrBox">
+            <div class="field full" data-f="addr">
+              <label for="fAddr">Collection address</label>
+              <textarea id="fAddr" rows="2" autocomplete="street-address" placeholder="House / flat, street, area"></textarea>
+              <span class="err">Please add the address for collection.</span>
+            </div>
+            <div class="field" data-f="pin">
+              <label for="fPin">Pincode</label>
+              <input id="fPin" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="6 digits">
+              <span class="err">Enter a valid 6-digit pincode.</span>
+            </div>
+            <div class="field" data-f="landmark">
+              <label for="fLand">Landmark <span class="opt">(optional)</span></label>
+              <input id="fLand" placeholder="Near…">
+            </div>
+          </div>
+          <p class="sec-l">Day</p>
+          <div class="days" id="days" role="radiogroup" aria-label="Collection day"></div>
+          <p class="sec-l">Time</p>
+          <div class="slots" id="slots" role="radiogroup" aria-label="Collection time"></div>
+          <p class="note" id="fastNote" hidden>
+            <span aria-hidden="true">◐</span>
+            <span>Some of your tests usually need fasting (typically 8–12 hours, water is fine). An early-morning slot is easiest.</span>
+          </p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="card panel" data-panel="4" hidden>
+          <h2>Review & confirm <span class="soft">— nearly there</span></h2>
+          <p class="sub">Check the details below, then confirm. Your booking is confirmed and emailed straight away, and payment is collected at the time of sample collection.</p>
+          <div class="rev" id="review"></div>
+          <p class="note" id="payErr" role="alert" hidden><span aria-hidden="true">!</span><span id="payErrTxt"></span></p>
+        </div>
+
+        <!-- Done -->
+        <div class="card done-v" data-panel="done" hidden>
+          <div class="tick" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M5 11.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h2 tabindex="-1" id="doneH"><span class="l1">Your test is booked —</span><span class="l2">see you soon.</span></h2>
+          <span class="id" id="doneId"></span>
+          <p class="rv" id="doneTxt"></p>
+          <div class="acts">
+            <button class="btn dark" type="button" id="goMine">View my bookings</button>
+            <button class="btn" type="button" id="again">Book another test</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card summary" aria-label="Booking summary">
+        <p class="eyebrow">Your booking</p>
+        <h3 id="sumTitle">No tests yet</h3>
+        <ul class="sel" id="sel"></ul>
+        <p class="sel-empty" id="selEmpty">Add tests from the list. They'll gather here with a running total.</p>
+        <dl class="kv" id="kv"></dl>
+        <div class="total" id="totBox"><span id="totLbl">Total</span><div class="amt"><b id="tot">₹0</b><s id="was" hidden></s><em id="off" hidden></em></div></div>
+        <button class="primary" type="button" id="next" disabled>Continue</button>
+        <button class="back" type="button" id="prev" hidden>← Back</button>
+        <p class="hint" id="payHint">Pay at sample collection · Confirmation by email</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- My bookings -->
+  <section id="viewMine" role="tabpanel" aria-labelledby="tabMine" hidden>
+    <div class="bk-list" id="bkList"></div>
+  </section>
+
+  <p class="foot">Bookings are confirmed straight away and a confirmation is emailed; payment is collected at the time of sample collection. This page also keeps a copy of your bookings in this browser. Please follow any preparation instructions given for your tests.</p>
+</div>
+
+<script src="assets/data/tests.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  const TESTS = (window.HL_TESTS || []).map((t, i) => ({ id: i, name: t[0], price: t[1], lc: t[0].toLowerCase() }));
+  const byId = new Map(TESTS.map(t => [t.id, t]));
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+  const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // Categories are derived from test names (the rate list has no category column)
+  const CATS = [
+    ['popular', 'Popular', null],
+    ['all', 'All tests', null],
+    ['blood', 'Blood count', /hemogram|haemogram|blood count|\bcbc\b|esr|platelet|blood group|haemoglobin|hemoglobin|peripheral smear/],
+    ['thyroid', 'Thyroid', /thyroid|\btsh\b|\bft3\b|\bft4\b|\bt3\b|\bt4\b/],
+    ['diabetes', 'Diabetes', /glucose|hba1c|insulin|sugar|diabet|c-peptide|fructosamine/],
+    ['heart', 'Heart & lipids', /lipid|cholesterol|cardiac|troponin|\bcrp\b|homocysteine|apolipo|\bldl\b|\bhdl\b|triglyceride|cpk|ck-mb/],
+    ['liver', 'Liver', /liver|\blft\b|bilirubin|sgot|sgpt|\balt\b|\bast\b|albumin|ggt|alkaline phosphatase/],
+    ['kidney', 'Kidney', /kidney|\bkft\b|renal|creatinine|urea|uric acid|\bbun\b|egfr|microalbumin/],
+    ['vitamins', 'Vitamins & minerals', /vitamin|\bb12\b|iron|ferritin|calcium|magnesium|zinc|folate|folic|phosphorus|copper|electrolyte/],
+    ['hormones', 'Hormones', /hormone|testosterone|estradiol|oestradiol|progesterone|prolactin|\blh\b|\bfsh\b|cortisol|\bamh\b|hcg|dhea|pth/],
+    ['infection', 'Infections', /dengue|malaria|typhoid|widal|\bhiv\b|hepatitis|hbsag|\bhcv\b|covid|\btb\b|tuberculosis|culture|torch|chikungunya|vdrl|syphilis|leptospira|h\. ?pylori/],
+    ['allergy', 'Allergy', /allerg|\bige\b/],
+    ['cancer', 'Cancer markers', /cancer|\bpsa\b|\bcea\b|ca[- ]?125|ca[- ]?19|ca[- ]?15|\bafp\b|tumou?r|marker/],
+    ['urine', 'Urine & stool', /urine|stool|semen/]
+  ];
+  const POPULAR = TESTS.slice(0, 16).map(t => t.id);
+  const tagOf = t => {
+    for (const c of CATS) if (c[2] && c[2].test(t.lc)) return c[1];
+    return '';
+  };
+  const FASTING = /lipid|cholesterol|triglyceride|glucose fasting|fasting|\bfbs\b|insulin fasting/;
+
+  // State
+  const state = {
+    step: 1,
+    sel: [],               // test ids, in the order added
+    q: '',
+    cat: 'popular',
+    limit: 40,
+    patient: { name: '', age: '', gender: '', phone: '', email: '' },
+    mode: 'home',
+    addr: { line: '', pin: '', land: '' },
+    day: null,             // ISO date
+    slot: null
+  };
+
+  // Storage
+  const KEY = 'hl_bookings_v1';
+  const loadBookings = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+  const saveBookings = b => { try { localStorage.setItem(KEY, JSON.stringify(b)); } catch (e) {} };
+
+  // Header count
+  $('#countAll').textContent = TESTS.length.toLocaleString('en-IN');
+
+  /* ---------- Step 1: tests ---------- */
+  const chipsEl = $('#chips');
+  chipsEl.innerHTML = CATS.map(c => `<button type="button" class="chip" data-c="${c[0]}" aria-pressed="${c[0] === state.cat}">${c[1]}</button>`).join('');
+  chipsEl.addEventListener('click', e => {
+    const b = e.target.closest('.chip');
+    if (!b) return;
+    state.cat = b.dataset.c;
+    state.limit = 40;
+    $$('.chip', chipsEl).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    renderList();
+  });
+
+  let qTimer;
+  $('#q').addEventListener('input', e => {
+    clearTimeout(qTimer);
+    qTimer = setTimeout(() => {
+      state.q = e.target.value.trim().toLowerCase();
+      state.limit = 40;
+      if (state.q && state.cat === 'popular') {
+        state.cat = 'all';
+        $$('.chip', chipsEl).forEach(x => x.setAttribute('aria-pressed', String(x.dataset.c === 'all')));
+      }
+      renderList();
+    }, 120);
+  });
+
+  function filtered() {
+    let pool;
+    if (state.cat === 'popular') pool = POPULAR.map(id => byId.get(id));
+    else if (state.cat === 'all') pool = TESTS;
+    else {
+      const re = CATS.find(c => c[0] === state.cat)[2];
+      pool = TESTS.filter(t => re.test(t.lc));
+    }
+    if (state.q) {
+      const words = state.q.split(/\s+/).filter(Boolean);
+      pool = pool.filter(t => words.every(w => t.lc.includes(w)));
+      // names that start with the query first
+      pool = pool.slice().sort((a, b) => (b.lc.startsWith(state.q) - a.lc.startsWith(state.q)));
+    }
+    return pool;
+  }
+
+  function renderList() {
+    const res = filtered();
+    const shown = res.slice(0, state.limit);
+    const list = $('#list');
+    if (!res.length) {
+      list.innerHTML = `<li class="empty">No tests match “${esc(state.q)}”. Try a shorter word, like “thyroid” or “vitamin”.</li>`;
+    } else {
+      list.innerHTML = shown.map(t => {
+        const on = state.sel.includes(t.id);
+        const tag = tagOf(t);
+        return `<li class="row">
+          <span class="nm">${esc(t.name)}${tag ? `<span class="tag">${tag}</span>` : ''}</span>
+          <span class="pr">${inr(t.price)}</span>
+          <button type="button" class="add" data-id="${t.id}" aria-pressed="${on}" aria-label="${on ? 'Remove' : 'Add'} ${esc(t.name)}">${on ? 'Added ✓' : '+ Add'}</button>
+        </li>`;
+      }).join('');
+    }
+    $('#more').hidden = res.length <= state.limit;
+    const label = state.cat === 'popular' && !state.q ? 'Popular tests' : `${res.length.toLocaleString('en-IN')} test${res.length === 1 ? '' : 's'}`;
+    $('#resLabel').innerHTML = `<b>${label}</b>${res.length > shown.length ? ` · showing ${shown.length}` : ''}`;
+  }
+
+  $('#more').addEventListener('click', () => { state.limit += 40; renderList(); });
+  $('#list').addEventListener('click', e => {
+    const b = e.target.closest('.add');
+    if (!b) return;
+    toggleTest(+b.dataset.id);
+  });
+
+  function toggleTest(id) {
+    const i = state.sel.indexOf(id);
+    if (i >= 0) state.sel.splice(i, 1); else state.sel.push(id);
+    const b = $(`.add[data-id="${id}"]`);
+    if (b) {
+      const on = state.sel.includes(id);
+      b.setAttribute('aria-pressed', String(on));
+      b.textContent = on ? 'Added ✓' : '+ Add';
+      b.setAttribute('aria-label', (on ? 'Remove ' : 'Add ') + byId.get(id).name);
+    }
+    renderSummary();
+  }
+
+  /* ---------- Step 2: patient ---------- */
+  const P = { name: $('#fName'), age: $('#fAge'), phone: $('#fPhone'), email: $('#fEmail') };
+  const field = k => $(`.field[data-f="${k}"]`);
+  const validators = {
+    name: () => state.patient.name.trim().length >= 2,
+    age: () => /^\d{1,3}$/.test(state.patient.age) && +state.patient.age <= 120,
+    gender: () => !!state.patient.gender,
+    phone: () => /^[6-9]\d{9}$/.test(state.patient.phone.replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '')),
+    email: () => !state.patient.email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.patient.email),
+    addr: () => state.mode !== 'home' || state.addr.line.trim().length >= 6,
+    pin: () => state.mode !== 'home' || /^[1-9]\d{5}$/.test(state.addr.pin)
+  };
+  const touched = new Set();
+  function showErr(k) { const f = field(k); if (f) f.classList.toggle('bad', touched.has(k) && !validators[k]()); }
+
+  for (const k of Object.keys(P)) {
+    P[k].addEventListener('input', () => {
+      if (k === 'age') P.age.value = P.age.value.replace(/\D/g, '');
+      state.patient[k] = P[k].value;
+      showErr(k);
+      renderSummary();
+    });
+    P[k].addEventListener('blur', () => { touched.add(k); showErr(k); });
+  }
+  $('#fGender').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    state.patient.gender = b.dataset.v;
+    $$('#fGender button').forEach(x => x.setAttribute('aria-checked', String(x === b)));
+    touched.add('gender'); showErr('gender');
+    renderSummary();
+  });
+
+  /* ---------- Step 3: collection & slot ---------- */
+  $('#mode').addEventListener('click', e => {
+    const b = e.target.closest('.opt-card');
+    if (!b) return;
+    state.mode = b.dataset.v;
+    $$('#mode .opt-card').forEach(x => x.setAttribute('aria-checked', String(x === b)));
+    $('#addrBox').hidden = state.mode !== 'home';
+    $('#addrBox').style.display = state.mode === 'home' ? '' : 'none';
+    renderSummary();
+  });
+  const A = { line: $('#fAddr'), pin: $('#fPin'), land: $('#fLand') };
+  const aKey = { line: 'addr', pin: 'pin' };
+  for (const k of Object.keys(A)) {
+    A[k].addEventListener('input', () => {
+      if (k === 'pin') A.pin.value = A.pin.value.replace(/\D/g, '');
+      state.addr[k] = A[k].value;
+      if (aKey[k]) showErr(aKey[k]);
+      renderSummary();
+    });
+    A[k].addEventListener('blur', () => { if (aKey[k]) { touched.add(aKey[k]); showErr(aKey[k]); } });
+  }
+
+  const SLOTS = ['06:30', '07:30', '08:30', '09:30', '10:30', '12:00', '15:00', '17:00'];
+  const slotLabel = s => {
+    const [h, m] = s.split(':').map(Number);
+    const ap = h >= 12 ? 'pm' : 'am';
+    const hh = ((h + 11) % 12) + 1;
+    return `${hh}:${String(m).padStart(2, '0')} ${ap}`;
+  };
+  const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const parseIso = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const fmtDay = s => parseIso(s).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+
+  function renderDays() {
+    const now = new Date();
+    const out = [];
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+      const iso = isoDay(d);
+      const avail = SLOTS.some(s => slotOpen(iso, s));
+      if (!avail) continue;
+      out.push(`<button type="button" class="day" role="radio" data-d="${iso}" aria-checked="${state.day === iso}">
+        <span class="dw">${i === 0 ? 'Today' : i === 1 ? 'Tmrw' : d.toLocaleDateString('en-IN', { weekday: 'short' })}</span>
+        <span class="dn">${d.getDate()}</span>
+        <span class="dm">${d.toLocaleDateString('en-IN', { month: 'short' })}</span>
+      </button>`);
+    }
+    $('#days').innerHTML = out.join('');
+  }
+  // A slot is open if it starts at least 2 hours from now
+  function slotOpen(iso, s) {
+    const [h, m] = s.split(':').map(Number);
+    const d = parseIso(iso);
+    d.setHours(h, m, 0, 0);
+    return d.getTime() - Date.now() > 2 * 3600e3;
+  }
+  function renderSlots() {
+    $('#slots').innerHTML = SLOTS.map(s => {
+      const open = state.day ? slotOpen(state.day, s) : true;
+      const dis = !state.day || !open;
+      return `<button type="button" class="slot" role="radio" data-s="${s}" aria-checked="${state.slot === s}" ${dis ? 'disabled' : ''}>${slotLabel(s)}</button>`;
+    }).join('');
+  }
+  $('#days').addEventListener('click', e => {
+    const b = e.target.closest('.day');
+    if (!b) return;
+    state.day = b.dataset.d;
+    if (state.slot && !slotOpen(state.day, state.slot)) state.slot = null;
+    $$('#days .day').forEach(x => x.setAttribute('aria-checked', String(x === b)));
+    renderSlots();
+    renderSummary();
+  });
+  $('#slots').addEventListener('click', e => {
+    const b = e.target.closest('.slot');
+    if (!b || b.disabled) return;
+    state.slot = b.dataset.s;
+    $$('#slots .slot').forEach(x => x.setAttribute('aria-checked', String(x === b)));
+    renderSummary();
+  });
+
+  /* ---------- Steps ---------- */
+  // Booking discount, applied to every booking at checkout. Keep in step with DISCOUNT_PERCENT in server/server.js
+  const DISCOUNT_PCT = 30;
+  const subtotal = () => state.sel.reduce((s, id) => s + byId.get(id).price, 0);
+  const discount = () => Math.round(subtotal() * DISCOUNT_PCT / 100);
+  const total = () => subtotal() - discount();
+  const stepValid = {
+    1: () => state.sel.length > 0,
+    2: () => ['name', 'age', 'gender', 'phone', 'email'].every(k => validators[k]()),
+    3: () => validators.addr() && validators.pin() && !!state.day && !!state.slot && slotOpen(state.day, state.slot),
+    4: () => true
+  };
+  const reachable = s => { for (let i = 1; i < s; i++) if (!stepValid[i]()) return false; return true; };
+
+  function go(step) {
+    state.step = step;
+    document.body.classList.toggle('is-done', step === 'done');
+    $$('[data-panel]').forEach(p => { p.hidden = String(p.dataset.panel) !== String(step); });
+    $$('#steps li').forEach(li => {
+      const s = +li.dataset.s;
+      li.classList.toggle('cur', s === step);
+      li.classList.toggle('done', step === 'done' || (s < step && stepValid[s]()));
+      const b = $('button', li);
+      b.disabled = step === 'done' || !reachable(s);
+      if (s === step) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    if (step === 3) { renderDays(); renderSlots(); $('#fastNote').hidden = !state.sel.some(id => FASTING.test(byId.get(id).lc)); }
+    if (step === 4) renderReview();
+    renderSummary();
+    if (step !== 1 || window.scrollY > 300) {
+      const top = $('#steps').getBoundingClientRect().top + window.scrollY - 90;
+      if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' });
+    }
+  }
+  $('#steps').addEventListener('click', e => {
+    const li = e.target.closest('li');
+    if (!li || $('button', li).disabled) return;
+    go(+li.dataset.s);
+  });
+
+  $('#next').addEventListener('click', () => {
+    if (state.step === 'done') return;
+    if (!stepValid[state.step]()) {
+      // reveal what's missing
+      if (state.step === 2) ['name', 'age', 'gender', 'phone', 'email'].forEach(k => { touched.add(k); showErr(k); });
+      if (state.step === 3) ['addr', 'pin'].forEach(k => { touched.add(k); showErr(k); });
+      const bad = $('.field.bad input, .field.bad textarea, .field.bad button');
+      if (bad) bad.focus();
+      return;
+    }
+    if (state.step === 4) return confirmBooking();
+    go(state.step + 1);
+  });
+  $('#prev').addEventListener('click', () => { if (typeof state.step === 'number' && state.step > 1) go(state.step - 1); });
+
+  /* ---------- Summary ---------- */
+  // the home page cart and this page share one list of tests
+  const CART_KEY = 'hl_cart_v1';
+  const saveCart = ids => { try { localStorage.setItem(CART_KEY, JSON.stringify(ids)); } catch (e) { /* private mode */ } };
+  function renderSummary() {
+    if (state.step !== 'done') saveCart(state.sel);
+    const n = state.sel.length;
+    $('#sumTitle').textContent = n ? `${n} test${n === 1 ? '' : 's'} selected` : 'No tests yet';
+    $('#sel').innerHTML = state.sel.map(id => {
+      const t = byId.get(id);
+      return `<li><span>${esc(t.name)}</span><span class="p">${inr(t.price)}</span><button type="button" data-id="${id}" aria-label="Remove ${esc(t.name)}">✕</button></li>`;
+    }).join('');
+    $('#selEmpty').hidden = n > 0;
+    $('#selEmpty').style.display = n ? 'none' : '';
+    $('#selLabel').textContent = n ? `${n} selected` : '';
+
+    const rows = [];
+    if (state.patient.name.trim()) rows.push(['Patient', esc(state.patient.name.trim())]);
+    if (state.step >= 3 || state.day) rows.push(['Collection', state.mode === 'home' ? 'Home' : 'Lab visit']);
+    if (state.day) rows.push(['Day', fmtDay(state.day)]);
+    if (state.slot) rows.push(['Time', slotLabel(state.slot)]);
+    $('#kv').innerHTML = rows.map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
+
+    const showOff = n > 0 && discount() > 0;
+    $('#totBox').classList.toggle('has-off', showOff);
+    $('#was').hidden = $('#off').hidden = !showOff;
+    $('#was').textContent = inr(subtotal());
+    $('#was').setAttribute('aria-label', 'was ' + inr(subtotal()));
+    $('#off').textContent = `${DISCOUNT_PCT}% off`;
+    $('#tot').textContent = inr(total());
+    $('#totLbl').textContent = window.innerWidth <= 900 && n ? `${n} test${n === 1 ? '' : 's'}` : 'Total';
+    const nx = $('#next');
+    const labels = { 1: 'Continue to patient', 2: 'Continue to slot', 3: 'Review booking', 4: PAYMENTS_ON ? 'Pay ' + inr(total()) + ' & confirm' : 'Confirm booking' };
+    if (state.step === 'done') { nx.hidden = true; }
+    else {
+      nx.hidden = false;
+      nx.textContent = paying ? 'Processing…' : window.innerWidth <= 900 ? (state.step === 4 ? (PAYMENTS_ON ? 'Pay ' + inr(total()) : 'Confirm booking') : 'Continue') : labels[state.step];
+      if (paying) nx.disabled = true;
+      nx.disabled = paying || (state.step === 1 ? n === 0 : false);
+    }
+    $('#prev').hidden = !(typeof state.step === 'number' && state.step > 1);
+    // keep step rail in sync
+    $$('#steps li').forEach(li => {
+      const s = +li.dataset.s;
+      if (state.step !== 'done') $('button', li).disabled = !reachable(s);
+    });
+  }
+  $('#sel').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b) toggleTest(+b.dataset.id);
+  });
+  window.addEventListener('resize', renderSummary);
+
+  /* ---------- Review & confirm ---------- */
+  function renderReview() {
+    const p = state.patient;
+    const where = state.mode === 'home'
+      ? `Home collection<br><span class="m">${esc(state.addr.line.trim())}${state.addr.land.trim() ? ', near ' + esc(state.addr.land.trim()) : ''} · ${esc(state.addr.pin)}</span>`
+      : 'Lab visit';
+    $('#review').innerHTML = `
+      <div class="rev-b"><div class="rh"><span>Tests</span><button type="button" data-go="1">Edit</button></div>
+        <div class="rv">${state.sel.map(id => { const t = byId.get(id); return `${esc(t.name)} <span class="m">· ${inr(t.price)}</span>`; }).join('<br>')}</div></div>
+      <div class="rev-b"><div class="rh"><span>Patient</span><button type="button" data-go="2">Edit</button></div>
+        <div class="rv">${esc(p.name.trim())} <span class="m">· ${esc(p.age)} yrs · ${esc(p.gender)}</span><br><span class="m">${esc(p.phone)}${p.email ? ' · ' + esc(p.email) : ''}</span></div></div>
+      <div class="rev-b"><div class="rh"><span>Collection</span><button type="button" data-go="3">Edit</button></div>
+        <div class="rv">${where}<br>${fmtDay(state.day)} at ${slotLabel(state.slot)}</div></div>`;
+  }
+  $('#review').addEventListener('click', e => {
+    const b = e.target.closest('[data-go]');
+    if (b) go(+b.dataset.go);
+  });
+
+  /* ---------- Payment (Razorpay) ----------
+     Online payment is switched off for now: bookings are confirmed directly and paid at collection.
+     Set PAYMENTS_ON = true (and fill in the Razorpay keys in .env) to take payment at booking again. */
+  const PAYMENTS_ON = false;
+  let paying = false;
+  function payError(msg) {
+    $('#payErrTxt').textContent = msg;
+    $('#payErr').hidden = !msg;
+  }
+  function loadCheckout() {
+    if (window.Razorpay) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://checkout.razorpay.com/v1/checkout.js';
+      s.onload = () => window.Razorpay ? resolve() : reject(new Error('checkout'));
+      s.onerror = () => reject(new Error('checkout'));
+      document.head.appendChild(s);
+    });
+  }
+  async function api(url, body) {
+    let res;
+    try {
+      res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    } catch (e) {
+      throw new Error('We could not reach the booking server. Please check your connection and try again.');
+    }
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.message || (res.status === 404 || res.status === 405
+      ? 'The booking server is not running. Start it with "npm start" and open the site from it.'
+      : 'Something went wrong. Please try again.'));
+    return data;
+  }
+  function setPaying(on) {
+    paying = on;
+    renderSummary();
+  }
+
+  function bookingBody() {
+    return {
+      tests: state.sel,
+      patient: { ...state.patient, name: state.patient.name.trim() },
+      mode: state.mode,
+      addr: state.mode === 'home' ? { ...state.addr } : null,
+      day: state.day,
+      slot: state.slot
+    };
+  }
+
+  // Without payment: save and email through the booking server. If the server is not running
+  // (for example when previewing with Live Server), keep the booking in this browser only.
+  async function confirmWithoutPayment() {
+    let res = null;
+    try {
+      res = await fetch('/api/bookings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(bookingBody()) });
+    } catch (e) { /* server unreachable */ }
+    if (res && res.ok) {
+      const data = await res.json();
+      return bookingDone(data.booking);
+    }
+    if (res && res.status === 400) {
+      const data = await res.json().catch(() => ({}));
+      throw new Error(data.message || 'Some booking details are missing or invalid.');
+    }
+    // 404 / 405 / 501 mean a plain static server (no booking API): fall through to a local save
+    if (res && ![404, 405, 501].includes(res.status)) throw new Error('Something went wrong. Please try again.');
+    const b = bookingBody();
+    const d = new Date();
+    const id = 'HL-' + b.day.replace(/-/g, '').slice(2) + '-' + Math.random().toString(16).slice(2, 8).toUpperCase();
+    bookingDone({
+      id, status: 'confirmed', local: true, total: total(),
+      tests: state.sel.map(i => ({ name: TESTS[i].name, price: TESTS[i].price })),
+      patient: { name: b.patient.name, email: b.patient.email }, mode: b.mode, day: b.day, slot: b.slot, emailed: []
+    });
+  }
+
+  async function confirmBooking() {
+    if (paying) return;
+    payError('');
+    setPaying(true);
+    try {
+      if (!PAYMENTS_ON) { await confirmWithoutPayment(); return; }
+      const order = await api('/api/orders', {
+        tests: state.sel,
+        patient: { ...state.patient, name: state.patient.name.trim() },
+        mode: state.mode,
+        addr: state.mode === 'home' ? { ...state.addr } : null,
+        day: state.day,
+        slot: state.slot
+      });
+      await loadCheckout().catch(() => { throw new Error('The payment window could not load. Please check your connection and try again.'); });
+      const result = await new Promise((resolve, reject) => {
+        const rzp = new window.Razorpay({
+          key: order.keyId,
+          order_id: order.orderId,
+          amount: order.amount,
+          currency: order.currency,
+          name: order.brand,
+          description: `Lab tests · ${order.bookingId}`,
+          prefill: { name: state.patient.name.trim(), email: state.patient.email, contact: state.patient.phone },
+          notes: { bookingId: order.bookingId },
+          theme: { color: '#102F35' },
+          handler: resp => resolve(resp),
+          modal: { ondismiss: () => reject(new Error('Payment was cancelled. Your booking is not confirmed yet. You can try again.')), confirm_close: true }
+        });
+        rzp.on('payment.failed', r => reject(new Error((r && r.error && r.error.description) || 'The payment failed. No booking was made. Please try again.')));
+        rzp.open();
+      });
+      const done = await api('/api/payments/verify', { bookingId: order.bookingId, ...result });
+      bookingDone(done.booking);
+    } catch (e) {
+      payError(e.message);
+    } finally {
+      setPaying(false);
+    }
+  }
+
+  function bookingDone(bk) {
+    const booking = {
+      id: bk.id,
+      created: new Date().toISOString(),
+      tests: bk.tests,
+      total: bk.total,
+      patient: { name: bk.patient.name },
+      mode: bk.mode,
+      day: bk.day,
+      slot: bk.slot,
+      status: bk.status === 'paid' ? 'paid' : 'confirmed',
+      paymentId: bk.paymentId || null
+    };
+    const all = loadBookings().filter(b => b.id !== booking.id);
+    all.unshift(booking);
+    saveBookings(all);
+
+    const mailed = bk.local
+      ? ' <i>(Saved in this browser only: the booking server is not running, so no email was sent.)</i>'
+      : bk.emailed && bk.emailed.includes('customer') && bk.patient.email
+        ? ` Your appointment confirmation has been emailed to <b>${esc(bk.patient.email)}</b>. Keep it as your appointment proof.`
+        : bk.patient.email
+          ? ' Please note your booking ID: the confirmation email could not be sent just now.'
+          : ' Please note your booking ID and show it at sample collection.';
+    const payTxt = booking.status === 'paid' ? `Paid ${inr(booking.total)}.` : `Total ${inr(booking.total)}, payable at collection.`;
+    $('#doneId').textContent = 'Booking ID  ' + bk.id;
+    $('#doneTxt').innerHTML = `${booking.tests.length} test${booking.tests.length === 1 ? '' : 's'} for <b>${esc(booking.patient.name)}</b>, ${booking.mode === 'home' ? 'collected at home' : 'at the lab'} on <b>${fmtDay(booking.day)}</b> at <b>${slotLabel(booking.slot)}</b>. ${payTxt}${mailed}`;
+    go('done');
+    saveCart([]); // booked: empty the cart
+    renderMineCount();
+    $('#doneH').focus({ preventScroll: true });
+  }
+
+  $('#again').addEventListener('click', () => {
+    state.sel = [];
+    state.day = null;
+    state.slot = null;
+    renderList();
+    go(1);
+  });
+  $('#goMine').addEventListener('click', () => showTab('mine'));
+
+  /* ---------- My bookings ---------- */
+  function renderMineCount() {
+    const n = loadBookings().filter(b => (b.status === 'paid' || b.status === 'confirmed' || b.status === 'upcoming') && slotOpen(b.day, b.slot)).length;
+    $('#mineCount').textContent = n;
+  }
+  function renderMine() {
+    const all = loadBookings();
+    const el = $('#bkList');
+    if (!all.length) {
+      el.innerHTML = `<div class="card none"><h2 style="font-weight:500;letter-spacing:-.02em">No bookings yet</h2><p>Bookings you make will appear here.</p><div class="acts" style="justify-content:center"><button class="btn dark" type="button" data-new>Book a test</button></div></div>`;
+      return;
+    }
+    el.innerHTML = all.map(b => {
+      const d = parseIso(b.day);
+      const past = !slotOpen(b.day, b.slot);
+      const status = b.status === 'cancelled' ? 'Cancelled' : past ? 'Completed' : b.status === 'paid' ? 'Paid · Upcoming' : 'Confirmed · Upcoming';
+      const names = b.tests.map(t => t.name);
+      return `<article class="card bk ${b.status === 'cancelled' ? 'cancelled' : ''}">
+        <div class="date"><b>${d.getDate()}</b><span>${d.toLocaleDateString('en-IN', { month: 'short' })}</span></div>
+        <div>
+          <div class="bt">${esc(names[0])}${names.length > 1 ? ` <span style="color:var(--grey);font-weight:400">+ ${names.length - 1} more</span>` : ''}</div>
+          <div class="bm">${esc(b.patient.name)} · ${b.mode === 'home' ? 'Home collection' : 'Lab visit'} · ${fmtDay(b.day)}, ${slotLabel(b.slot)}<br>${b.id}</div>
+        </div>
+        <div class="br">
+          <b>${inr(b.total)}</b>
+          <span class="status ${/Upcoming/.test(status) ? '' : 'x'}">${status}</span>
+          ${/Upcoming/.test(status) ? `<span class="cx-note">To cancel or reschedule, reply to your confirmation email.</span>` : ''}
+        </div>
+      </article>`;
+    }).join('');
+  }
+  $('#bkList').addEventListener('click', e => {
+    if (e.target.closest('[data-new]')) showTab('new');
+  });
+
+  function showTab(which) {
+    const mine = which === 'mine';
+    $('#tabNew').setAttribute('aria-selected', String(!mine));
+    $('#tabMine').setAttribute('aria-selected', String(mine));
+    $('#viewNew').hidden = mine;
+    $('#viewMine').hidden = !mine;
+    if (mine) renderMine();
+    if (!mine && state.step === 'done') $('#again').click();
+  }
+  $('#tabNew').addEventListener('click', () => showTab('new'));
+  $('#tabMine').addEventListener('click', () => showTab('mine'));
+
+  /* ---------- Init ---------- */
+  // book.html?add=<test id> (from the home page) starts the booking with that test selected
+  try {
+    const saved = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+    if (Array.isArray(saved)) saved.forEach(id => { if (byId.has(id) && !state.sel.includes(id)) state.sel.push(id); });
+  } catch (e) { /* no saved cart */ }
+  const addParam = new URLSearchParams(location.search).get('add') || '';
+  addParam.split(',').filter(v => /^\d+$/.test(v)).map(Number).forEach(addId => {
+    if (byId.has(addId) && !state.sel.includes(addId)) state.sel.push(addId);
+  });
+  renderList();
+  renderMineCount();
+  go(1);
+  if (location.hash === '#mine') showTab('mine');
+  // header "My bookings" works on this page too, however many times it is clicked
+  $('#hdrMine').addEventListener('click', e => { e.preventDefault(); showTab('mine'); scrollTo({ top: 0, behavior: 'smooth' }); });
+  requestAnimationFrame(() => $$('.fade').forEach((el, i) => setTimeout(() => el.classList.add('in'), 80 + i * 120)));
+})();
+</script>
+</body>
+</html>

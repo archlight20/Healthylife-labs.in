@@ -1,0 +1,19 @@
+{
+  "name": "healthylife-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HealthyLife labs.in website with lab test booking, Razorpay payments and booking emails",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "test-email": "node server/server.js --test-email"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "nodemailer": "^7.0.10"
+  }
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HealthyLife labs.in — Kyuki baat Accuracy ki hai</title>
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+<!-- the first frame shows at once; the moving DNA follows as soon as it arrives -->
+<link rel="preload" href="assets/intro/dna-poster.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="assets/intro/dna.webp" as="image" type="image/webp">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/intro/cinematic-intro.css">
+<style>
+@font-face { font-family: 'Inter'; src: url(assets/fonts/inter-latin.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url(assets/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); font-weight: 400 800; font-display: swap; }
+/* The real site loads underneath, in a frame, so the preview shows the whole hand-over.
+   Integrated into index.html, the intro sits over the page itself and this frame goes away. */
+html, body { margin: 0; height: 100%; background: #000000; overflow: hidden; }
+/* hidden while the intro plays, so the browser does not draw the site twice over */
+#site { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #0B2328; visibility: hidden; }
+#site.in { visibility: visible; }
+/* while the intro lifts, the site settles in underneath it */
+#site.settle { transform-origin: 50% 40%; will-change: transform, opacity; }
+</style>
+</head>
+<body>
+<iframe id="site" title="HealthyLife labs.in"></iframe>
+<script src="assets/intro/cinematic-intro.js"></script>
+<script>
+(function () {
+  var site = document.getElementById('site');
+  var play = window.CinematicIntro && CinematicIntro.shouldPlay();
+  // the site's own ink intro stays out of the way, since this one replaces it
+  try { sessionStorage.setItem('hl_intro_seen', '1'); } catch (e) {}
+  // while the intro plays, the site's own animations wait: its moving backgrounds are held, and its hero entrance is kept for the hand-over
+  var held = false, mo = null;
+  function hold() {
+    var d;
+    try { d = site.contentDocument; } catch (e) { return; }
+    if (!d || !d.documentElement || d.URL === 'about:blank') return;
+    if (held) return true;
+    held = true;
+    var r = d.documentElement;
+    r.classList.add('locked'); r.classList.remove('hin');
+    mo = new MutationObserver(function () { if (r.classList.contains('hin')) r.classList.remove('hin'); if (!r.classList.contains('locked')) r.classList.add('locked'); });
+    mo.observe(r, { attributes: true, attributeFilter: ['class'] });
+    return true;
+  }
+  function release() {
+    if (mo) { mo.disconnect(); mo = null; }
+    try {
+      var r = site.contentDocument.documentElement;
+      if (held) { r.classList.remove('locked'); r.classList.add('hin'); site.contentWindow.dispatchEvent(new Event('hl:loaded')); }
+    } catch (e) {}
+    held = false;
+  }
+  var ready = new Promise(function (res) {
+    site.addEventListener('load', function () {
+      try { document.title = site.contentDocument.title; } catch (e) {}
+      if (play) hold();
+      // wait for the site's fonts too, so it is fully drawn when it is revealed
+      try { var d = site.contentDocument; (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(res, res); } catch (e) { res(); }
+    }, { once: true });
+  });
+  // "#start" also tells the site to skip its own intro where the flag above cannot reach it (a page opened straight from the folder)
+  site.src = 'index.html#start';
+  var polls = 0;
+  if (play) (function poll() { if (!hold() && !document.querySelector('#site.in') && ++polls < 600) setTimeout(poll, 16); })();
+  // at 100% the site waits underneath, held still; it comes alive when the visitor starts to lift the intro
+  function full() { site.classList.add('in', 'settle'); }
+  function settle(v) {   // slightly large and dim at first, full size and bright once the intro is gone
+    site.style.transform = 'scale(' + (1.06 - .06 * v).toFixed(4) + ')';
+    site.style.opacity = (.3 + .7 * v).toFixed(3);
+  }
+  if (!play) { site.classList.add('in'); return; }
+  site.inert = true;
+  CinematicIntro.play({ ready: ready, onFull: full, onUnlockStart: release, onProgress: settle }).then(function () {
+    release();
+    site.classList.remove('settle');
+    site.style.transform = ''; site.style.opacity = '';
+    site.inert = false;
+    try { site.contentWindow.focus(); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180"><defs><radialGradient id="bg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#16424A"/><stop offset="1" stop-color="#081B1F"/></radialGradient>
+<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".35" stop-color="#fff" stop-opacity=".12"/><stop offset=".8" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>
+<linearGradient id="bl" x1="0" x2="1"><stop offset="0" stop-color="#C2382F"/><stop offset=".6" stop-color="#8A1F1C"/><stop offset="1" stop-color="#5E1414"/></linearGradient>
+<linearGradient id="se" x1="0" x2="1"><stop offset="0" stop-color="#F8E4A4"/><stop offset="1" stop-color="#DDBB6C"/></linearGradient>
+<radialGradient id="gw" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2FB59B" stop-opacity=".45"/><stop offset="1" stop-color="#2FB59B" stop-opacity="0"/></radialGradient></defs>
+<rect width="240" height="180" fill="url(#bg)"/><ellipse cx="120" cy="96" rx="96" ry="70" fill="url(#gw)"/><g transform="translate(74 30) rotate(0 17.0 64.0)">
+<clipPath id="c7430"><path d="M4 16h26v98a13.0 13.0 0 0 1 -26 0z"/></clipPath>
+<g clip-path="url(#c7430)"><rect x="0" y="40" width="40" height="70" fill="url(#se)"/><rect x="0" y="100" width="40" height="60" fill="url(#bl)"/></g>
+<path d="M4 16h26v98a13.0 13.0 0 0 1 -26 0z" fill="url(#gl)" stroke="rgba(255,255,255,.6)" stroke-width="1.2"/>
+<rect x="8" y="24" width="3" height="78" rx="1.5" fill="#fff" opacity=".5"/>
+<rect x="0" y="0" width="34" height="20" rx="5" fill="#E9C46A"/><rect x="1" y="14" width="32" height="6" rx="2" fill="#000" opacity=".18"/></g><g transform="translate(128 40) rotate(0 15.0 59.0)">
+<clipPath id="c12840"><path d="M4 16h22v88a11.0 11.0 0 0 1 -22 0z"/></clipPath>
+<g clip-path="url(#c12840)"><rect x="0" y="58" width="40" height="100" fill="url(#se)" opacity=".9"/></g>
+<path d="M4 16h22v88a11.0 11.0 0 0 1 -22 0z" fill="url(#gl)" stroke="rgba(255,255,255,.6)" stroke-width="1.2"/>
+<rect x="8" y="24" width="3" height="68" rx="1.5" fill="#fff" opacity=".5"/>
+<rect x="0" y="0" width="30" height="20" rx="5" fill="#B9E9D8"/><rect x="1" y="14" width="28" height="6" rx="2" fill="#000" opacity=".18"/></g><rect x="54" y="150" width="132" height="12" rx="6" fill="#0B2A2F"/></svg>

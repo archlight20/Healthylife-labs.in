@@ -252,7 +252,7 @@
           if (p > .14 || v > .45) go(); else tween(0, 320);   // a short flick is enough; a small drag springs back
         }
         ci.addEventListener('pointerdown', function (e) {
-          if (going || e.target.closest('button')) return;
+          if (going || e.target.closest('.ci-skip')) return;   // a swipe may start anywhere, the prompt included (it sits where a thumb swipes)
           H = innerHeight;
           drag = { y: e.clientY, t: performance.now(), id: e.pointerId, cap: false };
         });

@@ -31,29 +31,30 @@ html.locked, html.locked body { overflow: hidden; }
 #intro::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .5;
   background: radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(2, 8, 9, .8) 100%); }
 #intro::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 50%; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(4, 14, 16, 0), rgba(4, 14, 16, .82) 78%); }
-#intro .i-trail { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-#intro .tcard { position: absolute; left: 0; top: 0; width: 176px; border-radius: 16px; overflow: hidden; background: #0C2327; box-shadow: 0 30px 50px -20px rgba(0, 0, 0, .8), inset 0 0 0 1px rgba(185, 233, 216, .12); will-change: transform, opacity; }
-#intro .tcard img { display: block; width: 100%; height: 132px; object-fit: cover; }
-#intro .tcard div { padding: 10px 12px 12px; }
-#intro .tcard span { display: block; font-size: 12.5px; font-weight: 600; line-height: 1.3; color: #EEF3F0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#intro .tcard b { display: block; margin-top: 4px; font: 800 16px 'Plus Jakarta Sans', 'Inter', sans-serif; color: #B9E9D8; }
-#intro .tcard b s { font: 500 12px 'Inter', sans-serif; color: rgba(238, 243, 240, .45); margin-left: 6px; }
 #intro .i-top { position: absolute; z-index: 3; top: 28px; left: 36px; right: 36px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; font-size: 14px; color: rgba(238, 243, 240, .6); pointer-events: none; }
 #intro .i-top b { color: #EEF3F0; font-weight: 600; }
-#intro .i-top p:last-child { text-align: right; }
 #intro .i-copy { position: absolute; z-index: 3; left: 36px; right: 36px; bottom: 128px; pointer-events: none; }
 #intro .i-title { font: 800 clamp(58px, 11vw, 176px)/.84 'Plus Jakarta Sans', 'Inter', sans-serif; letter-spacing: -.065em; color: #EEF3F0; }
 #intro .i-title span { display: block; }
 #intro .i-title .g { color: #B9E9D8; }
-#intro .i-sub { margin-top: 22px; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.5; color: rgba(238, 243, 240, .66); max-width: 470px; }
-#intro .i-lock { position: absolute; z-index: 3; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 10px 26px 8px; border: 0; background: none; color: #EEF3F0; font: 600 14px 'Inter', system-ui, sans-serif; cursor: pointer; border-radius: 14px; white-space: nowrap; }
+/* loader: 0 to 100% while the site loads; the way in opens at 100% */
+#intro .i-load { margin-top: 28px; max-width: 470px; }
+#intro .i-lt { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: clamp(15px, 1.3vw, 17px); color: rgba(238, 243, 240, .66); }
+#intro .i-lab { transition: color .4s; }
+#intro .i-pc { font: 800 clamp(24px, 2.2vw, 30px)/1 'Plus Jakarta Sans', 'Inter', sans-serif; letter-spacing: -.03em; color: #EEF3F0; font-variant-numeric: tabular-nums; min-width: 3.4ch; text-align: right; }
+#intro .i-pc small { font-size: .6em; font-weight: 700; color: #B9E9D8; margin-left: 2px; }
+#intro .i-bar { margin-top: 14px; height: 3px; border-radius: 99px; background: rgba(238, 243, 240, .14); overflow: hidden; }
+#intro .i-bar i { display: block; height: 100%; border-radius: inherit; background: #B9E9D8; box-shadow: 0 0 14px rgba(185, 233, 216, .6); transform-origin: 0 50%; transform: scaleX(0); }
+#intro.ready .i-lab { color: #B9E9D8; }
+#intro .i-lock { position: absolute; z-index: 3; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 10px 26px 8px; border: 0; background: none; color: #EEF3F0; font: 600 14px 'Inter', system-ui, sans-serif; cursor: pointer; border-radius: 14px; white-space: nowrap; transition: opacity .6s, visibility .6s; }
+#intro:not(.ready) .i-lock { opacity: 0; visibility: hidden; pointer-events: none; }
 #intro .i-lock svg { color: #B9E9D8; animation: iNudge 1.8s ease-in-out infinite; }
 #intro .i-lock i { width: 140px; height: 5px; border-radius: 99px; background: #B9E9D8; box-shadow: 0 0 18px rgba(185, 233, 216, .5); }
 #intro .i-lock:focus-visible { outline: 2px solid #B9E9D8; outline-offset: 2px; }
 @keyframes iNudge { 0%, 100% { transform: translateY(0); opacity: .55; } 50% { transform: translateY(-7px); opacity: 1; } }
-#intro .i-title span, #intro .i-sub, #intro .i-top { animation: iRise 1.2s cubic-bezier(.2, .8, .2, 1) both; }
+#intro .i-title span, #intro .i-load, #intro .i-top { animation: iRise 1.2s cubic-bezier(.2, .8, .2, 1) both; }
 #intro .i-title span + span { animation-delay: .08s; }
-#intro .i-sub { animation-delay: .18s; }
+#intro .i-load { animation-delay: .18s; }
 #intro .i-top { animation-delay: .25s; }
 @keyframes iRise { from { opacity: 0; transform: translateY(46px); } }
 /* while the intro lifts, the site settles in underneath it (the script sets the values) */
@@ -61,8 +62,7 @@ html.intro-on .top, html.intro-on main, html.intro-on .site-foot { transform-ori
 @media (max-width: 720px) {
   #intro .i-top { top: 20px; left: 20px; right: 20px; font-size: 13px; }
   #intro .i-copy { left: 20px; right: 20px; bottom: 112px; }
-  #intro .tcard { width: 132px; }
-  #intro .tcard img { height: 98px; }
+  #intro .i-load { margin-top: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { #intro, #intro * { animation: none !important; } }
 </style>
@@ -115,7 +115,7 @@ a { color: inherit; text-decoration: none; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; }
 img, svg { display: block; }
-h1, h2, h3, h4, .price b, .btn, .chip, .logo .nm { font-family: var(--head); }
+h1, h2, h3, h4, .price b, .btn, .chip { font-family: var(--head); }
 h1, h2, h3 { color: var(--deep); text-wrap: balance; letter-spacing: -.03em; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 :focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 8px; }
@@ -157,11 +157,11 @@ h1, h2, h3 { color: var(--deep); text-wrap: balance; letter-spacing: -.03em; }
 .top { position: sticky; top: 0; z-index: 50; background: rgba(11, 35, 40, .9); color: #fff; transition: background .3s, box-shadow .3s; }
 .top.scrolled { background: rgba(11, 35, 40, .97); box-shadow: 0 12px 30px -18px rgba(0, 0, 0, .5); }
 .top .bar { display: flex; align-items: center; gap: 24px; height: 74px; }
-.logo { display: flex; align-items: center; gap: 11px; flex-shrink: 0; }
-.logo svg { width: 38px; height: 38px; }
-.logo .nm { font-weight: 800; font-size: 19px; letter-spacing: -.035em; line-height: 1; color: #fff; }
-.logo .nm span { color: var(--mint); font-weight: 700; }
-.logo small { display: block; font-size: 12px; color: rgba(255, 255, 255, .6); font-weight: 500; margin-top: 4px; }
+/* the Healthylife Labs logo, kept in its own colours on a white plate so it reads on the deep header and footer */
+.logo { display: inline-flex; align-items: center; flex-shrink: 0; background: #fff; border-radius: 12px; padding: 7px 12px; box-shadow: 0 6px 18px -10px rgba(0, 0, 0, .5); transition: transform .2s; }
+.logo:hover { transform: translateY(-1px); }
+.logo img { display: block; height: 36px; width: auto; }
+.foot-tag { margin-top: 14px; font-size: 13px; color: rgba(255, 255, 255, .6); }
 .nav { display: flex; align-items: center; gap: 2px; }
 .nav a, .nav button { white-space: nowrap; font-size: 15px; font-weight: 500; color: rgba(255, 255, 255, .82); padding: 9px 12px; border-radius: 10px; display: inline-flex; align-items: center; gap: 8px; transition: background .2s, color .2s; }
 .nav a:hover, .nav button:hover { background: rgba(255, 255, 255, .08); color: #fff; }
@@ -381,6 +381,24 @@ h1, h2, h3 { color: var(--deep); text-wrap: balance; letter-spacing: -.03em; }
 .why-st .w { opacity: .14; transition: opacity .25s linear; }
 .why-st .w.on { opacity: 1; }
 .why-st .w.hi { color: var(--acc); }
+/* Google reviews */
+.rev-side { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.rev-sum { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; color: var(--mut); font-size: 15px; }
+.rev-sum b { font-family: var(--head); font-size: 34px; font-weight: 800; letter-spacing: -.04em; color: var(--deep); line-height: 1; }
+.rev-sum[hidden] { display: none; }
+.rev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; align-items: stretch; }
+.rev-grid:empty { display: none; }
+.rev { display: flex; flex-direction: column; margin: 0; background: var(--surf); border: 1px solid rgba(16,47,53,.08); border-radius: 18px; padding: 24px; color: inherit; text-decoration: none; transition: border-color .2s; }
+.rev:hover { border-color: rgba(8,126,128,.45); }
+.rev:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+.rev .st, .rev-sum .st { display: inline-block; font-size: 15px; letter-spacing: 2px; color: #E8A317; }
+.st .st-off { color: #D5DEDB; }
+.rev blockquote { margin: 12px 0 0; flex: 1; }
+.rev blockquote p { font-size: 15.5px; line-height: 1.6; color: var(--text); white-space: pre-line; overflow-wrap: anywhere; }
+.rev figcaption { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+.rev .av { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; background: var(--soft); color: var(--acc); font: 800 16px var(--head); }
+.rev figcaption b { display: block; font-size: 15px; color: var(--deep); }
+.rev figcaption small { display: block; font-size: 13px; color: var(--mut); margin-top: 2px; }
 /* ---------- Services rail: moves sideways as you scroll ---------- */
 #services { background: var(--surf); }
 .rail-pin { padding: 110px 0 100px; }
@@ -586,9 +604,8 @@ footer .base { margin-top: 64px; display: flex; justify-content: space-between; 
   .sh { margin-bottom: 30px; }
   .top .bar { height: 64px; gap: 10px; }
   .hero { margin-top: -64px; padding-top: 92px; }
-  .logo svg { width: 36px; height: 36px; }
-  .logo .nm { font-size: 18px; }
-  .logo small { display: none; }
+  .logo { padding: 6px 10px; border-radius: 11px; }
+  .logo img { height: 30px; }
   .acts { gap: 2px; }
   .acts .btn, .acts .wa { display: none; }
   .ib { width: 42px; height: 42px; }
@@ -656,16 +673,15 @@ footer .base { margin-top: 64px; display: flex; justify-content: space-between; 
   .drawer.open { transform: none; }
 }
 @media (max-width: 380px) {
-  .logo .nm { font-size: 16px; }
-  .logo svg { width: 32px; height: 32px; }
-  .logo { gap: 8px; }
+  .logo { padding: 5px 9px; }
+  .logo img { height: 25px; }
   .ib { width: 40px; height: 40px; }
   .hero h1 { font-size: 42px; }
   .fc-slot { display: none; }
   .mbar .msrch span { display: none; }
   .mbar .btn { padding: 0 12px; font-size: 14px; }
 }
-@media (max-width: 350px) { .logo .nm span { display: none; } }
+@media (max-width: 350px) { .logo img { height: 22px; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -679,11 +695,13 @@ footer .base { margin-top: 64px; display: flex; justify-content: space-between; 
 <!-- ============ Intro: ink in water. Scroll or swipe up to enter ============ -->
 <section id="intro" aria-label="Welcome to HealthyLife labs.in">
   <canvas id="inkCv" aria-hidden="true"></canvas>
-  <div class="i-trail" aria-hidden="true"></div>
-  <div class="i-top"><p>Kyuki baat <b>Accuracy</b> ki hai</p><p>Diagnostic tests<br>Home collection · 30% off</p></div>
+  <div class="i-top"><p>Kyuki baat <b>Accuracy</b> ki hai</p></div>
   <div class="i-copy">
     <p class="i-title"><span>HealthyLife</span><span class="g">labs.in</span></p>
-    <p class="i-sub">Book from 3,029 diagnostic tests and health packages, with home sample collection and 30% off every test.</p>
+    <div class="i-load" id="iLoad" role="progressbar" aria-label="Loading the site" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="i-lt"><span class="i-lab" id="iLab">Preparing your lab</span><span class="i-pc"><span id="iPc">0</span><small>%</small></span></div>
+      <div class="i-bar" aria-hidden="true"><i id="iBar"></i></div>
+    </div>
   </div>
   <button class="i-lock" type="button" id="unlock" aria-label="Enter the site">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
@@ -693,18 +711,27 @@ footer .base { margin-top: 64px; display: flex; justify-content: space-between; 
 </section>
 <script>
 /* Intro: a glowing double helix that keeps shedding ink into dark water.
-   The plumes swirl on a slowly changing flow, part around the pointer, and test cards trail off the cursor.
-   Scrolling, swiping up or pressing a key lifts it away like unlocking a phone. Shown once per visit.
+   The plumes swirl on a slowly changing flow and part around the pointer. A loader counts 0 to 100% while the
+   site loads; then scrolling, swiping up or pressing a key lifts it away like unlocking a phone.
+   Shown on every fresh open and every reload; not when coming back to the page or moving within the site.
    The ink is drawn on the GPU (WebGL points, one draw call a frame); without WebGL a lighter 2D path is used. */
 (function () {
   var root = document.documentElement, intro = document.getElementById('intro');
   if (!intro) return;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce) root.classList.add('hx');   // the hero animates in as the intro lifts
-  var q = new URLSearchParams(location.search), seen = false;
-  try { seen = sessionStorage.getItem('hl_intro_seen') === '1'; } catch (e) {}
-  // skip it when it has already been seen this visit, or when a link points into the page (?intro=1 forces it)
-  if (q.get('intro') !== '1' && (seen || location.hash || q.has('cat'))) {
+  var q = new URLSearchParams(location.search), navType = 'navigate', inside = false;
+  try {
+    var nv = performance.getEntriesByType('navigation')[0];
+    if (nv && nv.type) navType = nv.type;
+    else if (performance.navigation) navType = ['navigate', 'reload', 'back_forward'][performance.navigation.type] || 'navigate';
+  } catch (e) {}
+  try { inside = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+  // a reload always plays it; otherwise skip it when coming back (back/forward), arriving from another page of
+  // this site, or following a link into the page. ?intro=1 forces it, ?intro=0 turns it off
+  var skip = q.get('intro') === '0' || (q.get('intro') !== '1' && navType !== 'reload' &&
+    (navType === 'back_forward' || inside || location.hash || q.has('cat')));
+  if (skip) {
     intro.parentNode.removeChild(intro);
     root.classList.add('hin');
     window.__hlLoaded = true;
@@ -895,59 +922,38 @@ footer .base { margin-top: 64px; display: flex; justify-content: space-between; 
   addEventListener('resize', onResize);
   document.addEventListener('visibilitychange', onVis);
 
-  /* ---------- Test cards trailing off the cursor ---------- */
-  var CARDS = [
-    ['trail/tests/lipid.svg', /^lipid profile/i], ['trail/tests/cbc.svg', /^complete blood count/i],
-    ['trail/tests/thyroid.svg', /^thyroid profile/i], ['trail/tests/hba1c.svg', /^hba1c$/i],
-    ['tests/v2/torch-8.svg', 15], ['trail/tests/vitd.svg', /^vitamin d total/i],
-    ['trail/tests/kidney.svg', /^kidney function/i], ['tests/v2/iron-ferritin.svg', 12],
-    ['trail/tests/liver.svg', /^liver function test$/i], ['trail/tests/urine.svg', /^urine routine/i],
-    ['tests/v2/hb-variant.svg', 11], ['tests/v2/torch-4-igg.svg', 13]
-  ];
-  var TR = intro.querySelector('.i-trail'), POOL = null, lx = -9999, ly = -9999, pi = 0, live = 0;
-  function nice(s) { return s.replace(/\b[A-Z]{5,}\b/g, function (w) { return w[0] + w.slice(1).toLowerCase(); }).replace(/\s*\(.*$/, '').replace(/\s+/g, ' ').trim(); }
-  function inr(v) { return '₹' + v.toLocaleString('en-IN'); }
-  function buildCards() {
-    var T = window.HL_TESTS;
-    if (!T || !T.length) return null;
-    return CARDS.map(function (c) {
-      var id = typeof c[1] === 'number' ? c[1] : -1, k;
-      if (id < 0) for (k = 0; k < T.length; k++) if (c[1].test(T[k][0])) { id = k; break; }
-      var el = document.createElement('div'), im = new Image(), pr = id > -1 ? T[id][1] : 0;
-      el.className = 'tcard';
-      im.src = 'assets/' + c[0]; im.alt = ''; im.decoding = 'async';
-      el.appendChild(im);
-      if (id > -1) {
-        var tx = document.createElement('div');
-        tx.innerHTML = '<span></span><b></b>';
-        tx.firstChild.textContent = nice(T[id][0]);
-        tx.lastChild.textContent = inr(pr - Math.round(pr * 30 / 100));   // the price paid, 30% off
-        var s = document.createElement('s'); s.textContent = inr(pr); tx.lastChild.appendChild(s);
-        el.appendChild(tx);
-      }
-      return { el: el, im: im };
-    });
+  /* ---------- Loader: 0 to 100% while the site loads ----------
+     It eases up over LOAD_MS, holds below 100 until the page has finished loading (at most MAX_WAIT),
+     then opens the way in. Trying to enter early makes it finish as soon as the page is ready. */
+  var LOAD_MS = reduce ? 700 : 2400, MAX_WAIT = 9000;
+  var ldEl = document.getElementById('iLoad'), pcEl = document.getElementById('iPc'), barEl = document.getElementById('iBar'), labEl = document.getElementById('iLab');
+  var loaded = document.readyState === 'complete', ready = false, hurry = false, shown = 0, lastPc = -1, lt0 = 0, lraf = 0;
+  function onLoad() { loaded = true; }
+  if (!loaded) addEventListener('load', onLoad);
+  function loadTick(now) {
+    lraf = 0;
+    if (done || ready) return;
+    if (!lt0) lt0 = now || performance.now();   // count from the first frame on screen, so it never starts part-way
+    var el = (now || performance.now()) - lt0, k = Math.min(1, el / LOAD_MS), e = 1 - Math.pow(1 - k, 2.2);
+    // below 100 until the page is loaded; creeps from 92 to 97 while it waits
+    var cap = (loaded || el > MAX_WAIT) ? 1 : .92 + .05 * Math.min(1, Math.max(0, el - LOAD_MS) / 6000);
+    // never more than a few percent a frame, so it counts smoothly even when the page is busy loading
+    var target = hurry ? cap : Math.min(e, cap);
+    shown = Math.max(shown, Math.min(target, shown + (hurry ? .05 : .03)));
+    var pc = shown >= 1 ? 100 : Math.min(99, Math.floor(shown * 100));
+    if (pc !== lastPc) { lastPc = pc; pcEl.textContent = pc; ldEl.setAttribute('aria-valuenow', pc); }
+    barEl.style.transform = 'scaleX(' + shown.toFixed(4) + ')';
+    if (shown >= 1) { setReady(); return; }
+    lraf = requestAnimationFrame(loadTick);
   }
-  function trail(x, y) {
-    if (reduce || !TR.animate) return;
-    if (!POOL) { POOL = buildCards(); if (!POOL) return; }
-    var dx = x - lx, dy = y - ly, d = Math.sqrt(dx * dx + dy * dy);
-    if (d < (small ? 80 : 120) || live > 7) return;
-    var first = lx < -999;
-    lx = x; ly = y;
-    if (first) return;
-    var c = POOL[pi++ % POOL.length];
-    if (!c.im.complete || !c.im.naturalWidth || c.el.parentNode) return;
-    TR.appendChild(c.el); live++;
-    var hw = small ? 66 : 88, hh = small ? 75 : 95, ux = dx / d, uy = dy / d, rot = (Math.random() - .5) * 14;
-    var pos = function (k, drop, r) { return 'translate3d(' + (x - hw + ux * k).toFixed(1) + 'px,' + (y - hh + uy * k + drop).toFixed(1) + 'px,0) rotate(' + r.toFixed(1) + 'deg)'; };
-    c.el.animate([
-      { transform: pos(0, 0, rot) + ' scale(.5)', opacity: 0 },
-      { transform: pos(0, 0, rot) + ' scale(1)', opacity: 1, offset: .14 },
-      { transform: pos(40, 10, rot * 1.4) + ' scale(.92)', opacity: 1, offset: .6 },
-      { transform: pos(90, 50, rot * 2) + ' scale(.75)', opacity: 0 }
-    ], { duration: 1600, easing: 'cubic-bezier(.2, .7, .3, 1)', fill: 'forwards' }).onfinish = function () { c.el.remove(); live--; };
+  function setReady() {
+    ready = true;
+    removeEventListener('load', onLoad);
+    labEl.textContent = 'Ready';
+    intro.classList.add('ready');
+    if (hurry) setTimeout(go, 220);   // they already tried to enter: open now
   }
+  lraf = requestAnimationFrame(loadTick);
 
   /* ---------- Unlock ---------- */
   var btn = document.getElementById('unlock'), p = 0, tw = 0, going = false, done = false, drag = null, inerted = [], under = null;
@@ -971,6 +977,7 @@ footer .base { margin-top: 64px; display: flex; justify-content: space-between; 
   }
   function go() {
     if (going) return;
+    if (!ready) { hurry = true; return; }   // still loading: finish it first, then open
     going = true; drag = null;
     root.classList.add('hin');
     if (reduce) { apply(1); finish(); return; }
@@ -978,7 +985,8 @@ footer .base { margin-top: 64px; display: flex; justify-content: space-between; 
   }
   function finish() {
     if (done) return;
-    done = true; running = false; cancelAnimationFrame(raf);
+    done = true; running = false; cancelAnimationFrame(raf); cancelAnimationFrame(lraf);
+    removeEventListener('load', onLoad);
     removeEventListener('wheel', onWheel, { passive: false });
     removeEventListener('keydown', onKey);
     removeEventListener('pointermove', onMove);
@@ -991,7 +999,13 @@ footer .base { margin-top: 64px; display: flex; justify-content: space-between; 
     root.classList.remove('locked', 'intro-on');
     if (under) for (var k = 0; k < under.length; k++) { under[k].style.transform = ''; under[k].style.opacity = ''; }
     inerted.forEach(function (el) { el.inert = false; });
-    try { sessionStorage.setItem('hl_intro_seen', '1'); } catch (e) {}
+    // reloaded on a link into the page (like #packages): go there now that the intro is gone
+    if (location.hash) {
+      var tg = null; try { tg = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+      // a stacking block is reached where it starts (its marker), the same way the site's own links do
+      if (tg && tg._pt) window.scrollTo({ top: tg._pt.getBoundingClientRect().top + window.scrollY, behavior: 'instant' });
+      else if (tg) tg.scrollIntoView({ behavior: 'instant' });
+    }
     window.__hlLoaded = true;
     window.dispatchEvent(new Event('hl:loaded'));
   }
@@ -1003,11 +1017,10 @@ footer .base { margin-top: 64px; display: flex; justify-content: space-between; 
     var x = e.clientX, y = e.clientY;
     if (pon) { pvx = x - mx; pvy = y - my; }
     mx = x; my = y; pon = true;
-    if (e.pointerType === 'mouse' || e.pointerType === 'pen') trail(x, y);
     if (drag && e.pointerId === drag.id && !going) {
       var dy = drag.y - y;
       if (!drag.cap && Math.abs(dy) > 8) { drag.cap = true; try { intro.setPointerCapture(e.pointerId); } catch (er) {} }
-      if (drag.cap) apply(Math.max(0, dy) / H);   // the screen follows the finger
+      if (drag.cap && ready) apply(Math.max(0, dy) / H);   // the screen follows the finger (once loaded)
     }
   }
   function onUp(e) {
@@ -1016,6 +1029,7 @@ footer .base { margin-top: 64px; display: flex; justify-content: space-between; 
     var dy = drag.y - e.clientY, v = dy / Math.max(1, performance.now() - drag.t), moved = drag.cap;
     drag = null;
     if (!moved) return;
+    if (!ready) { if (dy > 30) hurry = true; return; }   // swiped up while loading: open as soon as it is ready
     if (p > .14 || v > .45) go(); else tween(0, 320);   // a short flick is enough; a small drag springs back
   }
   intro.addEventListener('pointerdown', function (e) { if (!going) drag = { y: e.clientY, t: performance.now(), id: e.pointerId, cap: false }; });
@@ -1043,9 +1057,8 @@ footer .base { margin-top: 64px; display: flex; justify-content: space-between; 
 <!-- ============ Header ============ -->
 <header class="top ink">
   <div class="wrap bar">
-    <a class="logo" href="index.html" aria-label="HealthyLife labs.in home">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#B9E9D8"/><path d="M32 48C19 39 14 32.5 14 26.2 14 21 18 17 23 17c3.9 0 6.9 2.2 9 5.4 2.1-3.2 5.1-5.4 9-5.4 5 0 9 4 9 9.2C50 32.5 45 39 32 48Z" fill="#102F35"/><path d="M19.5 30h7l2.5-5 4 9 2.5-4h9" fill="none" stroke="#B9E9D8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div><div class="nm">HealthyLife <span>labs.in</span></div><small>Kyuki baat Accuracy ki hai</small></div>
+    <a class="logo" href="index.html" aria-label="Healthylife Labs home">
+      <img src="assets/brand/logo.png" alt="Healthylife Labs" width="520" height="132">
     </a>
     <nav class="nav" aria-label="Main">
       <button class="q" type="button" data-open-search aria-expanded="false" aria-controls="searchPanel">
@@ -1382,11 +1395,17 @@ footer .base { margin-top: 64px; display: flex; justify-content: space-between; 
   </div>
 </section>
 
-<!-- ============ Why ============ -->
-<section class="sec blk" id="why" aria-labelledby="whyH">
+<!-- ============ Google reviews (from assets/data/reviews.js) ============ -->
+<section class="sec blk" id="reviews" aria-labelledby="revH">
   <div class="wrap">
-    <h2 class="sr" id="whyH">Why choose HealthyLife labs.in</h2>
-    <p class="why-st" id="whySt" data-hi="30% 6:30 collected.">Every price is shown before you book, with 30% already taken off. Choose home collection or a lab visit, pick a slot from 6:30 am, and pay only when your sample is collected.</p>
+    <header class="sh">
+      <h2 id="revH">What patients say on Google</h2>
+      <div class="rev-side">
+        <p class="rev-sum" id="revSum" hidden></p>
+        <a class="btn acc" id="revLink" href="https://www.google.com/search?kgmid=%2Fg%2F11x_5y5mcq&amp;q=Healthylife+Path+Lab#lrd=0x3bd3e91d3d9b43e3:0x8095bdc6efa0c22a,1,,,," target="_blank" rel="noopener">Read our reviews on Google<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </header>
+    <div class="rev-grid" id="revList"></div>
   </div>
 </section>
 
@@ -1435,6 +1454,30 @@ footer .base { margin-top: 64px; display: flex; justify-content: space-between; 
         <summary>Where can I see my bookings?<i aria-hidden="true"></i></summary>
         <div class="fa"><p>Open “My bookings” at the top of the page. A confirmation is also sent to the email address you give when booking.</p></div>
       </details>
+      <details>
+        <summary>Which collection times can I choose?<i aria-hidden="true"></i></summary>
+        <div class="fa"><p>Slots run at 6:30, 7:30, 8:30, 9:30 and 10:30 am, 12 pm, 3 pm and 5 pm. You can book up to 7 days ahead, and a slot needs to start at least 2 hours after you book.</p></div>
+      </details>
+      <details>
+        <summary>Can I book several tests in one booking?<i aria-hidden="true"></i></summary>
+        <div class="fa"><p>Yes. Add each test or package to your cart and book them together, with one slot. The 30% off applies to every test in the booking.</p></div>
+      </details>
+      <details>
+        <summary>Can I book a test for someone else?<i aria-hidden="true"></i></summary>
+        <div class="fa"><p>Yes. When you book, enter the details of the person the tests are for: their name, age, gender and a phone number we can reach them on.</p></div>
+      </details>
+      <details>
+        <summary>What should I keep ready at sample collection?<i aria-hidden="true"></i></summary>
+        <div class="fa"><p>Your booking ID, which you see as soon as you book and in the confirmation email. If your tests need fasting, the booking page tells you, so plan your last meal before your slot.</p></div>
+      </details>
+      <details>
+        <summary>I'm not sure which test I need. Can you help?<i aria-hidden="true"></i></summary>
+        <div class="fa"><p>Browse by condition or look at our health packages, which group the tests commonly taken together. Or message us on WhatsApp and we'll help you choose.</p></div>
+      </details>
+      <details>
+        <summary>I didn't get the confirmation email. What now?<i aria-hidden="true"></i></summary>
+        <div class="fa"><p>Check your spam or promotions folder first. Your booking ID is also shown on screen when you book and under “My bookings”, and you can message us on WhatsApp with it if you need help.</p></div>
+      </details>
     </div>
   </div>
 </section>
@@ -1461,10 +1504,10 @@ footer .base { margin-top: 64px; display: flex; justify-content: space-between; 
   <div class="wrap">
       <div class="cols">
         <div>
-          <a class="logo" href="index.html" aria-label="HealthyLife labs.in home">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#B9E9D8"/><path d="M32 48C19 39 14 32.5 14 26.2 14 21 18 17 23 17c3.9 0 6.9 2.2 9 5.4 2.1-3.2 5.1-5.4 9-5.4 5 0 9 4 9 9.2C50 32.5 45 39 32 48Z" fill="#102F35"/><path d="M19.5 30h7l2.5-5 4 9 2.5-4h9" fill="none" stroke="#B9E9D8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <div><div class="nm">HealthyLife <span>labs.in</span></div><small>Kyuki baat Accuracy ki hai</small></div>
+          <a class="logo" href="index.html" aria-label="Healthylife Labs home">
+            <img src="assets/brand/logo.png" alt="Healthylife Labs" width="520" height="132" loading="lazy">
           </a>
+          <p class="foot-tag">Kyuki baat Accuracy ki hai</p>
           <div class="contact">
             <a href="tel:+917249703817"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+91 72497 03817</a>
             <a href="https://wa.me/917249703817?text=Hello%20Healthylife%20Lab%2C%20I%20have%20a%20question" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Chat on WhatsApp</a>
@@ -1533,6 +1576,7 @@ footer .base { margin-top: 64px; display: flex; justify-content: space-between; 
 </aside>
 
 <script src="assets/data/tests.js"></script>
+<script src="assets/data/reviews.js?v=2"></script>
 <script>
 (() => {
   const T = window.HL_TESTS || [];
@@ -1962,10 +2006,39 @@ footer .base { margin-top: 64px; display: flex; justify-content: space-between; 
   });
 
   /* ---------- "Why" statement: words light up on scroll ---------- */
+  // (the statement is optional: everything below copes without it)
   const whySt = $('#whySt');
-  const HI = new Set((whySt.dataset.hi || '').split(' '));
-  whySt.innerHTML = whySt.textContent.trim().split(/\s+/).map(w => `<span class="w${HI.has(w) ? ' hi' : ''}">${esc(w)}</span>`).join(' ');
-  const words = $$('.w', whySt);
+  if (whySt) {
+    const HI = new Set((whySt.dataset.hi || '').split(' '));
+    whySt.innerHTML = whySt.textContent.trim().split(/\s+/).map(w => `<span class="w${HI.has(w) ? ' hi' : ''}">${esc(w)}</span>`).join(' ');
+  }
+  const words = whySt ? $$('.w', whySt) : [];
+
+  /* ---------- Google reviews, copied word for word into assets/data/reviews.js ---------- */
+  (() => {
+    const list = $('#revList'), RV = window.HL_REVIEWS || {};
+    if (!list) return;
+    const stars = n => {
+      const k = Math.max(0, Math.min(5, Math.round(+n || 0)));
+      return `<span class="st" role="img" aria-label="${k} out of 5 stars">${'★'.repeat(k)}<span class="st-off" aria-hidden="true">${'★'.repeat(5 - k)}</span></span>`;
+    };
+    const link = $('#revLink');
+    if (link && RV.url) link.href = RV.url;
+    if (RV.rating && RV.count) {
+      const sum = $('#revSum');
+      // the exact rating Google shows, with a single star, so it is never rounded up
+      sum.innerHTML = `<b>${esc(String(RV.rating))}</b><span class="st" aria-hidden="true">★</span><span>out of 5 · ${esc(Number(RV.count).toLocaleString('en-IN'))} Google reviews</span>`;
+      sum.hidden = false;
+    }
+    const revs = (Array.isArray(RV.reviews) ? RV.reviews : []).filter(r => r && r.name && r.text);
+    // each card opens the full list of reviews on Google
+    const href = esc(String(RV.url || (link && link.href) || ''));
+    list.innerHTML = revs.map(r => `<a class="rev" href="${href}" target="_blank" rel="noopener" aria-label="Review by ${esc(String(r.name).trim())}, ${Math.max(0, Math.min(5, Math.round(+r.stars || 0)))} out of 5 stars. Read all reviews on Google"><figure style="display:contents">${stars(r.stars)}
+      <blockquote><p>${esc(String(r.text).trim())}</p></blockquote>
+      <figcaption><span class="av" aria-hidden="true">${esc(String(r.name).trim().charAt(0).toUpperCase())}</span>
+      <span><b>${esc(String(r.name).trim())}</b><small>${r.when ? esc(String(r.when)) + ' · ' : ''}on Google</small></span></figcaption></figure></a>`).join('');
+    $('#reviews').classList.toggle('has-rev', revs.length > 0);
+  })();
 
   renderCart();
 
@@ -2142,7 +2215,7 @@ footer .base { margin-top: 64px; display: flex; justify-content: space-between; 
     const nextTops = blocks.map(b => b.getBoundingClientRect().top);
     const railTop = railDist > 0 ? railSec.getBoundingClientRect().top : 0;
     const picRects = pics.map(img => img.parentElement.getBoundingClientRect());
-    const wr = whySt.getBoundingClientRect();
+    const wr = whySt ? whySt.getBoundingClientRect() : null;
     const sr = stepsEl ? stepsEl.getBoundingClientRect() : null;
 
     prog.style.transform = `scaleX(${docMax > 0 ? Math.min(1, y / docMax) : 0})`;
@@ -2171,8 +2244,8 @@ footer .base { margin-top: 64px; display: flex; justify-content: space-between; 
       img.style.setProperty('--py', (((r.top + r.height / 2) - vh / 2) * -0.08).toFixed(1) + 'px');
     });
     // the "Why" statement lights up word by word
-    const lit = Math.round(clamp01((vh * 0.85 - wr.top) / (wr.height + vh * 0.3)) * words.length * 1.15);
-    if (lit !== lastLit) { lastLit = lit; words.forEach((el, i) => el.classList.toggle('on', i < lit)); }
+    const lit = wr ? Math.round(clamp01((vh * 0.85 - wr.top) / (wr.height + vh * 0.3)) * words.length * 1.15) : 0;
+    if (wr && lit !== lastLit) { lastLit = lit; words.forEach((el, i) => el.classList.toggle('on', i < lit)); }
     // "How it works": the line draws and each step lights up
     if (sr) {
       const p = Math.round(clamp01((vh * 0.85 - sr.top) / (sr.height * 0.45 + vh * 0.2)) * 1000) / 1000;
@@ -2238,7 +2311,7 @@ footer .base { margin-top: 64px; display: flex; justify-content: space-between; 
       // hand the element back to its normal hover effects once it has arrived
       setTimeout(() => { el.classList.remove('rv', 'in', 'side'); el.style.removeProperty('--d'); }, 1200 + d * 1000);
     }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-    [['.sh', 0], ['.t-tools', 0], ['#testTrack', 0], ['#packages .slider', 0], ['.rail-head', 0], ['.rk', 45], ['.sp', 100], ['.step', 120], ['.faq details', 60], ['.cta', 0], ['footer .cols > div', 70]]
+    [['.sh', 0], ['.t-tools', 0], ['#testTrack', 0], ['#packages .slider', 0], ['.rail-head', 0], ['.rk', 45], ['.sp', 100], ['.step', 120], ['.faq details', 60], ['.rev', 70], ['.cta', 0], ['footer .cols > div', 70]]
       .forEach(([sel, stepMs]) => $$(sel).forEach((el, i) => {
         el.classList.add('rv');
         if (sel === '.sp' && i % 2) el.classList.add('side');

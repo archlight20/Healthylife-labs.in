@@ -73,11 +73,8 @@ body {
 /* Header (matches the home page) */
 .top { position: sticky; top: 0; z-index: 50; background: #fff; box-shadow: 0 1px 0 var(--line-h); }
 .top .hrow { max-width: 1240px; margin: 0 auto; padding: 0 40px; display: flex; align-items: center; gap: 24px; height: 72px; }
-.logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.logo svg { width: 38px; height: 38px; display: block; }
-.logo .lnm { font-weight: 700; font-size: 21px; letter-spacing: -.02em; line-height: 1; color: var(--ink); }
-.logo .lnm span { color: var(--pri); font-weight: 600; }
-.logo small { display: block; font-size: 12px; color: var(--grey); font-weight: 500; margin-top: 3px; }
+.logo { display: flex; align-items: center; flex-shrink: 0; }
+.logo img { display: block; height: 42px; width: auto; }
 .top .hacts { margin-left: auto; display: flex; align-items: center; gap: 20px; font-size: 15px; font-weight: 500; }
 .top .hacts a:hover { color: var(--pri); }
 .top .hacts .hbtn { background: var(--pri); color: #fff; font-weight: 600; padding: 11px 20px; border-radius: 10px; white-space: nowrap; }
@@ -123,7 +120,7 @@ body {
 .head h1 span { display: block; }
 .head h1 .l1 { font-weight: 300; color: #647578; }
 .head h1 .l2 { font-weight: 700; color: var(--ink); font-family: var(--head); letter-spacing: -.04em; }
-.panel h2, .done-v h2, .logo .lnm, .cats a, .top .hacts .wa, .top .hacts .hbtn { font-family: var(--head); }
+.panel h2, .done-v h2, .cats a, .top .hacts .wa, .top .hacts .hbtn { font-family: var(--head); }
 .panel h2 .soft, .done-v h2 .l1 { font-family: 'Inter', system-ui, sans-serif; }
 .head p.lede {
   margin-top: 20px;
@@ -602,9 +599,7 @@ body {
   .wrap { padding: 28px 18px 140px; }
   .top .hrow, .cats ul { padding: 0 16px; }
   .top .hrow { height: 64px; gap: 12px; }
-  .logo svg { width: 32px; height: 32px; }
-  .logo .lnm { font-size: 18px; }
-  .logo small { display: none; }
+  .logo img { height: 34px; }
   .top .hacts { gap: 14px; font-size: 14px; }
   .top .hacts .hbtn { padding: 9px 14px; }
   .top .hacts .wa { padding: 9px; }
@@ -653,12 +648,10 @@ body {
 @media (max-width: 480px) {
   .top .hacts > a:first-child { display: none; }
   .top .hacts { gap: 8px; }
-  .logo { gap: 8px; }
-  .logo .lnm { font-size: 17px; }
+  .logo img { height: 31px; }
 }
 @media (max-width: 370px) {
-  .logo svg { width: 28px; height: 28px; }
-  .logo .lnm { font-size: 15px; }
+  .logo img { height: 27px; }
   .top .hacts .hbtn { padding: 9px 10px; font-size: 13.5px; }
   .top .hacts .wa { padding: 8px; }
   .top .hrow { gap: 8px; padding: 0 12px; }
@@ -674,9 +667,8 @@ body {
 
 <header class="top">
   <div class="hrow">
-    <a class="logo" href="index.html" aria-label="HealthyLife labs.in home">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#102F35"/><path d="M32 48C19 39 14 32.5 14 26.2 14 21 18 17 23 17c3.9 0 6.9 2.2 9 5.4 2.1-3.2 5.1-5.4 9-5.4 5 0 9 4 9 9.2C50 32.5 45 39 32 48Z" fill="#B9E9D8"/><path d="M19.5 30h7l2.5-5 4 9 2.5-4h9" fill="none" stroke="#102F35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div><div class="lnm">HealthyLife <span>labs.in</span></div><small>Kyuki baat Accuracy ki hai</small></div>
+    <a class="logo" href="index.html" aria-label="Healthylife Labs home">
+      <img src="assets/brand/logo.png" alt="Healthylife Labs" width="520" height="132">
     </a>
     <div class="hacts">
       <a href="index.html">Home</a>

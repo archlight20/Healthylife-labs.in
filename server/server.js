@@ -459,7 +459,11 @@ app.post('/api/payments/verify', async (req, res) => {
 app.use('/api', (req, res) => res.status(404).json({ error: 'not_found' }));
 
 // Website: only public files are served (never server/, data/ or .env)
-app.use('/assets', express.static(path.join(ROOT, 'assets'), { fallthrough: false, maxAge: '1h' }));
+app.use('/assets', express.static(path.join(ROOT, 'assets'), {
+  fallthrough: false, maxAge: '1h',
+  // data files (tests, prices, reviews) change by hand: browsers re-check them on every visit, so edits show at once
+  setHeaders: (res, file) => { if (/[\\/]assets[\\/]data[\\/]/.test(file)) res.setHeader('Cache-Control', 'no-cache'); }
+}));
 app.get(['/', '/index.html'], (req, res) => res.sendFile(path.join(ROOT, 'index.html')));
 app.get('/book.html', (req, res) => res.sendFile(path.join(ROOT, 'book.html')));
 app.use((req, res) => res.status(404).send('Not found'));

@@ -299,6 +299,7 @@ body {
   border: 1px solid var(--line-2);
   font-size: 13px;
 }
+.more[hidden] { display: none; }
 .empty { padding: 40px 0; text-align: center; color: var(--grey); font-size: 14px; }
 
 /* Forms */
@@ -543,6 +544,9 @@ body {
   border: 1px solid var(--line-2);
 }
 .btn.dark { background: var(--ink); color: var(--sand); border-color: var(--ink); }
+.btn.wa-send { display: inline-flex; align-items: center; gap: 8px; background: #1F9D55; color: #fff; border-color: #1F9D55; text-decoration: none; transition: background .2s; }
+.btn.wa-send:hover { background: #17813F; border-color: #17813F; color: #fff; }
+.done-v .wa-note { margin-top: 12px; font-size: 13.5px; line-height: 1.55; color: #4A5C5F; max-width: 560px; }
 
 /* My bookings */
 .bk-list { display: grid; gap: 12px; }
@@ -578,7 +582,36 @@ body {
 }
 .status.x { background: rgba(16, 47, 53, .08); color: var(--grey); }
 .bk .cx-note { display: block; max-width: 210px; margin: 8px 0 0 auto; font-size: 12px; line-height: 1.4; color: var(--grey); }
-.bk.cancelled { opacity: .6; }
+.bk.cancelled .date, .bk.cancelled .bt, .bk.cancelled .bm, .bk.cancelled .br b { opacity: .6; }
+.bk.cancelled .bt { text-decoration: line-through; text-decoration-color: rgba(16, 47, 53, .4); }
+.bk .cx-btn { display: inline-block; margin-top: 8px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(176, 65, 58, .45); color: var(--err); font-size: 12.5px; transition: background .2s; }
+.bk .cx-btn:hover { background: rgba(176, 65, 58, .08); }
+.bk .cx-why { display: block; max-width: 240px; margin: 8px 0 0 auto; font-size: 12px; line-height: 1.4; color: var(--grey); }
+.wa-mini { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 7px 14px; border-radius: 999px; background: #1F9D55; color: #fff; font-size: 12.5px; transition: background .2s; }
+.wa-mini:hover { background: #17813F; color: #fff; }
+
+/* Cancel dialog */
+.cx-dlg { margin: auto; border: 0; padding: 0; border-radius: 22px; width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; background: var(--card); color: var(--ink); box-shadow: 0 30px 80px rgba(11, 35, 40, .35); }
+.cx-dlg::backdrop { background: rgba(16, 47, 53, .45); }
+.cx-dlg form { padding: 26px; display: grid; gap: 16px; }
+.cx-dlg h2 { font-family: var(--head); font-size: 24px; font-weight: 500; letter-spacing: -.02em; }
+.cx-what { margin-top: -8px; font-size: 13.5px; line-height: 1.5; color: var(--grey); }
+.cx-reasons { border: 0; display: grid; gap: 8px; }
+.cx-reasons legend { margin-bottom: 8px; font-size: 12px; letter-spacing: .04em; color: #4A5C5F; }
+.cx-reasons label { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border: 1px solid var(--line-2); border-radius: 14px; background: var(--paper); font-size: 14px; cursor: pointer; transition: border-color .2s, background .2s; }
+.cx-reasons input { width: 16px; height: 16px; flex: none; accent-color: var(--acc); }
+.cx-reasons label:has(input:checked) { border-color: var(--acc); background: #F8FBF9; box-shadow: 0 0 0 3px var(--acc-soft); }
+.cx-reasons.bad label { border-color: var(--err); }
+.cx-reasons .err { display: none; font-size: 12px; color: var(--err); }
+.cx-reasons.bad .err { display: block; }
+.cx-how { font-size: 12.5px; line-height: 1.5; color: var(--grey); }
+.cx-dlg .acts { margin-top: 2px; justify-content: flex-end; }
+.btn.danger { background: var(--err); border-color: var(--err); color: #fff; }
+.btn:disabled { opacity: .6; cursor: progress; }
+.cx-done { margin-bottom: 14px; padding: 18px 20px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); font-size: 14px; line-height: 1.55; color: #4A5C5F; }
+.cx-done[hidden] { display: none; }
+.cx-done b { color: var(--ink); }
+.cx-done .acts { margin-top: 12px; }
 .none { padding: 56px 28px; text-align: center; }
 .none p { color: var(--grey); font-size: 14px; margin-top: 8px; }
 
@@ -642,7 +675,9 @@ body {
   .bk { grid-template-columns: auto minmax(0, 1fr); }
   .bk .br { grid-column: 1 / -1; text-align: left; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   .bk .br b { display: inline; }
-  .bk .cx-note, .bk .status { margin: 0; }
+  .bk .cx-note, .bk .status, .bk .cx-btn, .bk .cx-why, .bk .wa-mini { margin: 0; }
+  .cx-dlg form { padding: 22px 18px; }
+  .cx-dlg .acts .btn { flex: 1 1 auto; text-align: center; }
 }
 
 @media (max-width: 480px) {
@@ -813,7 +848,7 @@ body {
         <!-- Step 4 -->
         <div class="card panel" data-panel="4" hidden>
           <h2>Review & confirm <span class="soft">— nearly there</span></h2>
-          <p class="sub">Check the details below, then confirm. Your booking is confirmed and emailed straight away, and payment is collected at the time of sample collection.</p>
+          <p class="sub">Check the details below, then confirm. Your booking is confirmed and emailed straight away, then WhatsApp opens with these details ready to send to the lab. Payment is collected at the time of sample collection.</p>
           <div class="rev" id="review"></div>
           <p class="note" id="payErr" role="alert" hidden><span aria-hidden="true">!</span><span id="payErrTxt"></span></p>
         </div>
@@ -826,7 +861,9 @@ body {
           <h2 tabindex="-1" id="doneH"><span class="l1">Your test is booked —</span><span class="l2">see you soon.</span></h2>
           <span class="id" id="doneId"></span>
           <p class="rv" id="doneTxt"></p>
+          <p class="wa-note" id="waNote"></p>
           <div class="acts">
+            <a class="btn wa-send" id="waSend" href="https://wa.me/917249703817" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>Send booking on WhatsApp</a>
             <button class="btn dark" type="button" id="goMine">View my bookings</button>
             <button class="btn" type="button" id="again">Book another test</button>
           </div>
@@ -842,17 +879,46 @@ body {
         <div class="total" id="totBox"><span id="totLbl">Total</span><div class="amt"><b id="tot">₹0</b><s id="was" hidden></s><em id="off" hidden></em></div></div>
         <button class="primary" type="button" id="next" disabled>Continue</button>
         <button class="back" type="button" id="prev" hidden>← Back</button>
-        <p class="hint" id="payHint">Pay at sample collection · Confirmation by email</p>
+        <p class="hint" id="payHint">Pay at sample collection · Confirmation by email &amp; WhatsApp</p>
       </aside>
     </div>
   </section>
 
   <!-- My bookings -->
   <section id="viewMine" role="tabpanel" aria-labelledby="tabMine" hidden>
+    <div class="cx-done" id="cxDone" role="status" tabindex="-1" hidden></div>
     <div class="bk-list" id="bkList"></div>
   </section>
 
-  <p class="foot">Bookings are confirmed straight away and a confirmation is emailed; payment is collected at the time of sample collection. This page also keeps a copy of your bookings in this browser. Please follow any preparation instructions given for your tests.</p>
+  <!-- Cancel a booking -->
+  <dialog class="cx-dlg" id="cxDlg" aria-labelledby="cxH">
+    <form id="cxForm" novalidate>
+      <h2 id="cxH">Cancel this booking?</h2>
+      <p class="cx-what" id="cxWhat"></p>
+      <fieldset class="cx-reasons" id="cxReasons">
+        <legend>Why are you cancelling?</legend>
+        <span class="err">Please choose a reason.</span>
+      </fieldset>
+      <div class="field" data-f="cxNote">
+        <label for="cxNote">Anything to add? <span class="opt" id="cxNoteOpt">(optional)</span></label>
+        <textarea id="cxNote" rows="2" maxlength="300"></textarea>
+        <span class="err">Please tell us the reason.</span>
+      </div>
+      <div class="field" data-f="cxPhone">
+        <label for="cxPhone">Mobile number you booked with</label>
+        <input id="cxPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="16" placeholder="10-digit mobile number">
+        <span class="err">Enter the 10-digit mobile number used for this booking.</span>
+      </div>
+      <p class="cx-how">The lab and you are told by email. WhatsApp then opens with the cancellation ready to send to Healthylife Lab: send it from the WhatsApp on this number.</p>
+      <p class="note" id="cxErr" role="alert" hidden><span aria-hidden="true">!</span><span id="cxErrTxt"></span></p>
+      <div class="acts">
+        <button class="btn" type="button" id="cxKeep">Keep booking</button>
+        <button class="btn danger" type="submit" id="cxGo">Cancel booking</button>
+      </div>
+    </form>
+  </dialog>
+
+  <p class="foot">Bookings are confirmed straight away and a confirmation is emailed; payment is collected at the time of sample collection. This page also keeps a copy of your bookings in this browser, where an upcoming booking can be cancelled from My bookings. Please follow any preparation instructions given for your tests.</p>
 </div>
 
 <script src="assets/data/tests.js"></script>
@@ -973,12 +1039,28 @@ body {
         </li>`;
       }).join('');
     }
-    $('#more').hidden = res.length <= state.limit;
+    // Popular is a short pick of 16, so there the button opens the whole catalogue
+    const browseAll = state.cat === 'popular' && !state.q;
+    $('#more').hidden = !browseAll && res.length <= state.limit;
+    $('#more').textContent = `Show all ${(browseAll ? TESTS.length : res.length).toLocaleString('en-IN')} tests`;
     const label = state.cat === 'popular' && !state.q ? 'Popular tests' : `${res.length.toLocaleString('en-IN')} test${res.length === 1 ? '' : 's'}`;
     $('#resLabel').innerHTML = `<b>${label}</b>${res.length > shown.length ? ` · showing ${shown.length}` : ''}`;
   }
 
-  $('#more').addEventListener('click', () => { state.limit += 40; renderList(); });
+  // one click shows every test in the current list (the whole catalogue under "All tests")
+  $('#more').addEventListener('click', () => {
+    const at = $('#list').children.length;
+    if (state.cat === 'popular' && !state.q) {   // Popular → All tests (its first 16 are the popular ones)
+      state.cat = 'all';
+      $$('.chip', chipsEl).forEach(x => x.setAttribute('aria-pressed', String(x.dataset.c === 'all')));
+    }
+    state.limit = Infinity;
+    renderList();
+    // keep keyboard users where they were: focus the first newly shown test
+    const next = $('#list').children[at];
+    const btn = next && next.querySelector('.add');
+    if (btn) btn.focus({ preventScroll: true });
+  });
   $('#list').addEventListener('click', e => {
     const b = e.target.closest('.add');
     if (!b) return;
@@ -1060,33 +1142,35 @@ body {
     const hh = ((h + 11) % 12) + 1;
     return `${hh}:${String(m).padStart(2, '0')} ${ap}`;
   };
-  const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const parseIso = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
   const fmtDay = s => parseIso(s).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
 
+  // Days and slots are in India time (as the lab and the server use), whatever the visitor's own time zone
+  const IST_MS = 330 * 60e3;
+  const slotAt = (iso, s) => Date.parse(`${iso}T${s}:00+05:30`);
   function renderDays() {
-    const now = new Date();
+    const t = new Date(Date.now() + IST_MS);                       // "now" read as India's wall clock
+    const today = Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate());
     const out = [];
     for (let i = 0; i < 7; i++) {
-      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
-      const iso = isoDay(d);
+      const d = new Date(today + i * 864e5);                       // that India date, held as UTC midnight
+      const iso = d.toISOString().slice(0, 10);
       const avail = SLOTS.some(s => slotOpen(iso, s));
       if (!avail) continue;
       out.push(`<button type="button" class="day" role="radio" data-d="${iso}" aria-checked="${state.day === iso}">
-        <span class="dw">${i === 0 ? 'Today' : i === 1 ? 'Tmrw' : d.toLocaleDateString('en-IN', { weekday: 'short' })}</span>
-        <span class="dn">${d.getDate()}</span>
-        <span class="dm">${d.toLocaleDateString('en-IN', { month: 'short' })}</span>
+        <span class="dw">${i === 0 ? 'Today' : i === 1 ? 'Tmrw' : d.toLocaleDateString('en-IN', { weekday: 'short', timeZone: 'UTC' })}</span>
+        <span class="dn">${d.getUTCDate()}</span>
+        <span class="dm">${d.toLocaleDateString('en-IN', { month: 'short', timeZone: 'UTC' })}</span>
       </button>`);
     }
     $('#days').innerHTML = out.join('');
   }
-  // A slot is open if it starts at least 2 hours from now
+  // A slot can be booked if it starts at least 2 hours from now
   function slotOpen(iso, s) {
-    const [h, m] = s.split(':').map(Number);
-    const d = parseIso(iso);
-    d.setHours(h, m, 0, 0);
-    return d.getTime() - Date.now() > 2 * 3600e3;
+    return slotAt(iso, s) - Date.now() > 2 * 3600e3;
   }
+  // A booking counts as upcoming until an hour after its slot starts
+  const slotUpcoming = (iso, s) => slotAt(iso, s) + 3600e3 > Date.now();
   function renderSlots() {
     $('#slots').innerHTML = SLOTS.map(s => {
       const open = state.day ? slotOpen(state.day, s) : true;
@@ -1313,12 +1397,59 @@ body {
     });
   }
 
+  /* ---------- WhatsApp copy for the lab ----------
+     Once a booking is confirmed, the patient's own WhatsApp opens a chat with the lab with the
+     booking details already typed in. The patient taps Send; nothing is sent without them. */
+  const LAB_WA = '917249703817';
+  const flat = v => String(v || '').replace(/\s+/g, ' ').trim();
+  const digits10 = v => String(v || '').replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '');
+  function waText(bk) {
+    const p = state.patient;
+    const tests = bk.tests || [];
+    const list = tests.slice(0, 40).map((t, i) => `${i + 1}. ${t.name} — ${inr(t.price)}`);
+    if (tests.length > 40) list.push(`…and ${tests.length - 40} more`);
+    const listed = tests.reduce((s, t) => s + t.price, 0);
+    const pay = bk.status === 'paid' ? 'paid online' : 'to pay at collection';
+    const where = bk.mode === 'home'
+      ? ['Home collection', `Address: ${flat(state.addr.line)}${flat(state.addr.land) ? ', near ' + flat(state.addr.land) : ''} — ${flat(state.addr.pin)}`]
+      : ['Lab visit'];
+    return [
+      'Hello Healthylife Lab, I have booked a test on your website. Please confirm my booking.',
+      '',
+      `*Booking ID:* ${bk.id}`,
+      '',
+      '*Tests*',
+      ...list,
+      `*Total:* ${inr(bk.total)}${listed > bk.total ? ` (${inr(listed)} with ${DISCOUNT_PCT}% off)` : ''}, ${pay}`,
+      '',
+      '*Patient*',
+      `${flat(p.name)} · ${flat(p.age)} yrs · ${flat(p.gender)}`,
+      `Phone: ${flat(p.phone)}`,
+      ...(flat(p.email) ? [`Email: ${flat(p.email)}`] : []),
+      '',
+      '*Collection*',
+      ...where,
+      `${fmtDay(bk.day)} at ${slotLabel(bk.slot)}`
+    ].join('\n');
+  }
+  const waLink = bk => `https://wa.me/${LAB_WA}?text=${encodeURIComponent(waText(bk))}`;
+  // Browsers only let a page open a new tab straight from a click, so the tab is opened during
+  // the Confirm click and pointed at WhatsApp once the booking is saved (closed again on an error).
+  let waWin = null;
+  function openWaTab(msg = 'Confirming your booking, then opening WhatsApp…') {
+    try {
+      waWin = window.open('', '_blank');
+      if (waWin) waWin.document.write(`<!doctype html><title>WhatsApp</title><p style="font:16px system-ui,sans-serif;padding:24px;color:#333">${esc(msg)}</p>`);
+    } catch (e) { waWin = null; }
+  }
+  function closeWaTab() { try { if (waWin && !waWin.closed) waWin.close(); } catch (e) { /* already gone */ } waWin = null; }
+
   async function confirmBooking() {
     if (paying) return;
     payError('');
     setPaying(true);
     try {
-      if (!PAYMENTS_ON) { await confirmWithoutPayment(); return; }
+      if (!PAYMENTS_ON) { openWaTab(); await confirmWithoutPayment(); return; }
       const order = await api('/api/orders', {
         tests: state.sel,
         patient: { ...state.patient, name: state.patient.name.trim() },
@@ -1348,6 +1479,7 @@ body {
       const done = await api('/api/payments/verify', { bookingId: order.bookingId, ...result });
       bookingDone(done.booking);
     } catch (e) {
+      closeWaTab();
       payError(e.message);
     } finally {
       setPaying(false);
@@ -1360,7 +1492,8 @@ body {
       created: new Date().toISOString(),
       tests: bk.tests,
       total: bk.total,
-      patient: { name: bk.patient.name },
+      // phone and email are kept so a later cancellation can be checked and confirmed
+      patient: { name: bk.patient.name, phone: digits10(state.patient.phone), email: (bk.patient.email || state.patient.email || '').trim() },
       mode: bk.mode,
       day: bk.day,
       slot: bk.slot,
@@ -1381,6 +1514,18 @@ body {
     const payTxt = booking.status === 'paid' ? `Paid ${inr(booking.total)}.` : `Total ${inr(booking.total)}, payable at collection.`;
     $('#doneId').textContent = 'Booking ID  ' + bk.id;
     $('#doneTxt').innerHTML = `${booking.tests.length} test${booking.tests.length === 1 ? '' : 's'} for <b>${esc(booking.patient.name)}</b>, ${booking.mode === 'home' ? 'collected at home' : 'at the lab'} on <b>${fmtDay(booking.day)}</b> at <b>${slotLabel(booking.slot)}</b>. ${payTxt}${mailed}`;
+
+    // WhatsApp: the chat with the lab opens with the booking details typed in, ready to send
+    const wa = waLink(bk);
+    $('#waSend').href = wa;
+    let waOpened = false;
+    if (waWin && !waWin.closed) {
+      try { waWin.opener = null; waWin.location.replace(wa); waOpened = true; } catch (e) { closeWaTab(); }
+    }
+    waWin = null;
+    $('#waNote').textContent = waOpened
+      ? 'WhatsApp has opened with your booking details addressed to Healthylife Lab (+91\u00a072497\u00a003817). Tap Send there to share them with the lab. If it did not open, use the button below.'
+      : 'Send your booking details to Healthylife Lab (+91\u00a072497\u00a003817) on WhatsApp: tap the button below, then tap Send.';
     go('done');
     saveCart([]); // booked: empty the cart
     renderMineCount();
@@ -1398,7 +1543,7 @@ body {
 
   /* ---------- My bookings ---------- */
   function renderMineCount() {
-    const n = loadBookings().filter(b => (b.status === 'paid' || b.status === 'confirmed' || b.status === 'upcoming') && slotOpen(b.day, b.slot)).length;
+    const n = loadBookings().filter(b => (b.status === 'paid' || b.status === 'confirmed' || b.status === 'upcoming') && slotUpcoming(b.day, b.slot)).length;
     $('#mineCount').textContent = n;
   }
   function renderMine() {
@@ -1410,7 +1555,7 @@ body {
     }
     el.innerHTML = all.map(b => {
       const d = parseIso(b.day);
-      const past = !slotOpen(b.day, b.slot);
+      const past = !slotUpcoming(b.day, b.slot);
       const status = b.status === 'cancelled' ? 'Cancelled' : past ? 'Completed' : b.status === 'paid' ? 'Paid · Upcoming' : 'Confirmed · Upcoming';
       const names = b.tests.map(t => t.name);
       return `<article class="card bk ${b.status === 'cancelled' ? 'cancelled' : ''}">
@@ -1422,13 +1567,165 @@ body {
         <div class="br">
           <b>${inr(b.total)}</b>
           <span class="status ${/Upcoming/.test(status) ? '' : 'x'}">${status}</span>
-          ${/Upcoming/.test(status) ? `<span class="cx-note">To cancel or reschedule, reply to your confirmation email.</span>` : ''}
+          ${/Upcoming/.test(status) ? `${slotAt(b.day, b.slot) > Date.now() ? `<button type="button" class="cx-btn" data-cancel="${esc(b.id)}" aria-label="Cancel booking ${esc(b.id)}">Cancel booking</button>` : ''}<span class="cx-note">To reschedule, reply to your confirmation email or WhatsApp us.</span>` : ''}
+          ${b.status === 'cancelled' && b.cancel ? `<span class="cx-why">Reason: ${esc(b.cancel.reason)}${b.cancel.note ? ` — ${esc(b.cancel.note)}` : ''}</span>${slotUpcoming(b.day, b.slot) ? `<a class="wa-mini" href="${esc(waCancelLink(b))}" target="_blank" rel="noopener">Send cancellation on WhatsApp</a>` : ''}` : ''}
         </div>
       </article>`;
     }).join('');
   }
   $('#bkList').addEventListener('click', e => {
     if (e.target.closest('[data-new]')) showTab('new');
+    const c = e.target.closest('[data-cancel]');
+    if (c) openCancel(c.dataset.cancel);
+  });
+
+  /* ---------- Cancel a booking ----------
+     The booking server checks the mobile number against the booking, cancels it and emails the lab
+     and the patient. Then the patient's WhatsApp opens with the cancellation typed in for the lab. */
+  // Keep in step with CANCEL_REASONS in server/server.js
+  const CANCEL_REASONS = [
+    "I can't make it at this time",
+    'I booked by mistake',
+    'I chose the wrong test',
+    'My doctor advised otherwise',
+    "I'm getting the test done elsewhere",
+    'Other reason'
+  ];
+  const OTHER = 'Other reason';
+  $('#cxReasons').insertAdjacentHTML('beforeend', CANCEL_REASONS.map(r =>
+    `<label><input type="radio" name="cxReason" value="${esc(r)}"><span>${esc(r)}</span></label>`).join(''));
+  const cxDlg = $('#cxDlg');
+  let cxId = null, cxBusy = false;
+
+  function waCancelText(b) {
+    const names = b.tests.map(t => t.name);
+    return [
+      'Hello Healthylife Lab, I have cancelled my booking on your website.',
+      '',
+      `*Booking ID:* ${b.id}`,
+      `*Tests:* ${names.slice(0, 10).join(', ')}${names.length > 10 ? ` and ${names.length - 10} more` : ''}`,
+      `*Was booked for:* ${fmtDay(b.day)} at ${slotLabel(b.slot)} · ${b.mode === 'home' ? 'Home collection' : 'Lab visit'}`,
+      `*Patient:* ${flat(b.patient.name)}`,
+      ...(b.patient.phone ? [`*Registered mobile:* ${b.patient.phone}`] : []),
+      '',
+      `*Reason:* ${b.cancel.reason}`,
+      ...(b.cancel.note ? [`*Details:* ${b.cancel.note}`] : [])
+    ].join('\n');
+  }
+  const waCancelLink = b => `https://wa.me/${LAB_WA}?text=${encodeURIComponent(waCancelText(b))}`;
+
+  const cxField = k => $(`.field[data-f="${k}"]`, cxDlg);
+  function cxError(msg) { $('#cxErrTxt').textContent = msg; $('#cxErr').hidden = !msg; }
+  function cxSetBusy(on) {
+    cxBusy = on;
+    $('#cxGo').disabled = $('#cxKeep').disabled = on;
+    $('#cxGo').textContent = on ? 'Cancelling…' : 'Cancel booking';
+  }
+  function cxNoteRule() {
+    const other = (($('input[name="cxReason"]:checked', cxDlg) || {}).value) === OTHER;
+    $('#cxNoteOpt').textContent = other ? '(required)' : '(optional)';
+    return other;
+  }
+
+  function openCancel(id) {
+    const b = loadBookings().find(x => x.id === id);
+    if (!b) return;
+    cxId = id;
+    $('#cxForm').reset();
+    $('#cxWhat').textContent = `${b.tests.map(t => t.name).join(', ')} · ${fmtDay(b.day)}, ${slotLabel(b.slot)} · ${b.id}`;
+    $('#cxPhone').value = (b.patient && b.patient.phone) || '';
+    $('#cxReasons').classList.remove('bad');
+    cxField('cxNote').classList.remove('bad');
+    cxField('cxPhone').classList.remove('bad');
+    cxNoteRule();
+    cxError('');
+    cxSetBusy(false);
+    if (cxDlg.showModal) cxDlg.showModal(); else cxDlg.setAttribute('open', '');
+    const first = $('input[name="cxReason"]', cxDlg);
+    if (first) first.focus();
+  }
+  function closeCancel() { if (cxDlg.open) { if (cxDlg.close) cxDlg.close(); else cxDlg.removeAttribute('open'); } }
+  $('#cxKeep').addEventListener('click', closeCancel);
+  cxDlg.addEventListener('cancel', e => { if (cxBusy) e.preventDefault(); });          // Esc
+  cxDlg.addEventListener('click', e => { if (e.target === cxDlg && !cxBusy) closeCancel(); });   // backdrop
+  cxDlg.addEventListener('change', e => {
+    if (e.target.name === 'cxReason') { $('#cxReasons').classList.remove('bad'); if (!cxNoteRule()) cxField('cxNote').classList.remove('bad'); }
+  });
+  $('#cxNote').addEventListener('input', () => cxField('cxNote').classList.remove('bad'));
+  $('#cxPhone').addEventListener('input', () => cxField('cxPhone').classList.remove('bad'));
+
+  $('#cxForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (cxBusy) return;
+    const reason = (($('input[name="cxReason"]:checked', cxDlg) || {}).value) || '';
+    const note = flat($('#cxNote').value).slice(0, 300);
+    const phone = digits10($('#cxPhone').value);
+    const bad = [];
+    if (!CANCEL_REASONS.includes(reason)) { $('#cxReasons').classList.add('bad'); bad.push($('input[name="cxReason"]', cxDlg)); }
+    if (reason === OTHER && note.length < 3) { cxField('cxNote').classList.add('bad'); bad.push($('#cxNote')); }
+    if (!/^[6-9]\d{9}$/.test(phone)) { cxField('cxPhone').classList.add('bad'); bad.push($('#cxPhone')); }
+    if (bad.length) { bad[0].focus(); return; }
+    const b = loadBookings().find(x => x.id === cxId);
+    if (!b) { closeCancel(); return; }
+    cxError('');
+    cxSetBusy(true);
+    openWaTab('Cancelling your booking, then opening WhatsApp…');
+
+    let res = null, data = {};
+    try {
+      res = await fetch(`/api/bookings/${encodeURIComponent(b.id)}/cancel`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone, reason, note })
+      });
+      data = await res.json().catch(() => ({}));
+    } catch (err) { /* offline */ }
+
+    // No booking server here (plain static hosting, or an older server without cancelling):
+    // the booking can only be cancelled in this browser, and WhatsApp tells the lab.
+    const noServer = res && [404, 405, 501].includes(res.status) && (!data.error || data.error === 'not_found');
+    let fail = '';
+    if (!res) fail = 'Could not reach the booking server. Please check your connection and try again.';
+    else if (noServer && b.patient && b.patient.phone && b.patient.phone !== phone) fail = 'This mobile number does not match the booking. Please enter the number you booked with.';
+    else if (!res.ok && !noServer) fail = data.message || 'Something went wrong. Please try again.';
+    if (fail) { closeWaTab(); cxSetBusy(false); cxError(fail); return; }
+
+    const all = loadBookings();
+    const x = all.find(y => y.id === b.id);
+    x.status = 'cancelled';
+    x.cancel = { reason, note, at: new Date().toISOString(), local: noServer };
+    x.patient = { ...x.patient, phone: x.patient.phone || phone };
+    saveBookings(all);
+
+    const wa = waCancelLink(x);
+    let waOpened = false;
+    if (waWin && !waWin.closed) {
+      try { waWin.opener = null; waWin.location.replace(wa); waOpened = true; } catch (err) { closeWaTab(); }
+    }
+    waWin = null;
+    cxSetBusy(false);
+    closeCancel();
+
+    const emailed = data.emailed || [];
+    const email = (data.booking && data.booking.patient && data.booking.patient.email) || x.patient.email || '';
+    const mailTxt = noServer
+      ? ' <i>(Saved in this browser only: the booking server is not running, so no email was sent. Please send the WhatsApp message so the lab knows.)</i>'
+      : data.already
+        ? ' It had already been cancelled.'
+        : emailed.includes('customer') && email
+          ? ` A cancellation email has been sent to <b>${esc(email)}</b>${emailed.includes('team') ? ' and to the lab' : ''}.`
+          : emailed.includes('team')
+            ? ' The lab has been emailed.'
+            : ' The cancellation is saved, but the email could not be sent just now.';
+    const waTxt = waOpened
+      ? 'WhatsApp has opened with your cancellation addressed to Healthylife Lab (+91 72497 03817). Tap Send there to tell the lab. If it did not open, use the button below.'
+      : 'Tell Healthylife Lab (+91 72497 03817) on WhatsApp: tap the button below, then tap Send.';
+    const done = $('#cxDone');
+    done.innerHTML = `<b>Booking ${esc(x.id)} is cancelled.</b>${mailTxt}<br>${waTxt}
+      <div class="acts"><a class="btn wa-send" href="${esc(wa)}" target="_blank" rel="noopener">Send cancellation on WhatsApp</a></div>`;
+    done.hidden = false;
+    renderMine();
+    renderMineCount();
+    done.focus({ preventScroll: true });
+    done.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   });
 
   function showTab(which) {
@@ -1437,6 +1734,7 @@ body {
     $('#tabMine').setAttribute('aria-selected', String(mine));
     $('#viewNew').hidden = mine;
     $('#viewMine').hidden = !mine;
+    $('#cxDone').hidden = true;   // the last cancellation notice is not shown again on a later visit
     if (mine) renderMine();
     if (!mine && state.step === 'done') $('#again').click();
   }

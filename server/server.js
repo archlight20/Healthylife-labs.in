@@ -29,7 +29,7 @@ const CFG = {
   keySecret: env('RAZORPAY_KEY_SECRET'),
   webhookSecret: env('RAZORPAY_WEBHOOK_SECRET'),
   apiBase: env('RAZORPAY_API_BASE', 'https://api.razorpay.com'),
-  mailTo: env('BOOKINGS_EMAIL_TO'),
+  mailTo: env('BOOKINGS_EMAIL_TO', 'healthylifepathlabs@gmail.com'),   // the lab's inbox gets every booking
   mailFrom: env('MAIL_FROM'),
   mailName: env('MAIL_NAME', 'HealthyLife Labs'),
   contactPhone: env('CONTACT_PHONE', '+91 72497 03817'),
@@ -212,8 +212,18 @@ function icsFor(b) {
   const start = new Date(slotTime(b.day, b.slot));
   const end = new Date(start.getTime() + 30 * 60 * 1000);
   const f = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  const t = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
-  const fold = line => { const out = []; let l = line; while (l.length > 74) { out.push(l.slice(0, 74)); l = ' ' + l.slice(74); } out.push(l); return out.join('\r\n'); };
+  const t = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  // lines longer than 75 bytes are folded (RFC 5545), counting bytes so ₹ and — never overflow or get split
+  const fold = line => {
+    const out = []; let cur = '', bytes = 0;
+    for (const ch of line) {
+      const n = Buffer.byteLength(ch);
+      if (bytes + n > (out.length ? 74 : 75)) { out.push(cur); cur = ''; bytes = 0; }
+      cur += ch; bytes += n;
+    }
+    out.push(cur);
+    return out.join('\r\n ');
+  };
   return [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//HealthyLife Labs//Booking//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
     'BEGIN:VEVENT',
@@ -233,15 +243,16 @@ function icsFor(b) {
 async function sendMail(msg) {
   const t = getTransport();
   const info = await t.sendMail({ from: fromAddress(), ...msg });
+  const toText = msg.to && typeof msg.to === 'object' ? msg.to.address : String(msg.to);   // "to" may be { name, address }
   if (t.__outbox) {
     const dir = path.join(CFG.dataDir, 'outbox');
     await fsp.mkdir(dir, { recursive: true });
-    const file = path.join(dir, `${Date.now()}-${String(msg.to).replace(/[^a-z0-9@._-]/gi, '_')}.eml`);
+    const file = path.join(dir, `${Date.now()}-${toText.replace(/[^a-z0-9@._-]/gi, '_')}.eml`);
     await fsp.writeFile(file, info.message);
     console.warn(`[mail] not sent (SMTP not set up), saved to ${path.relative(ROOT, file)}`);
     return false;
   }
-  console.log(`[mail] sent to ${msg.to}: ${info.messageId} ${info.response || ''}`.trim());
+  console.log(`[mail] sent to ${toText}: ${info.messageId} ${info.response || ''}`.trim());
   return true;
 }
 
@@ -264,7 +275,7 @@ async function sendBookingEmails(b, opts = {}) {
   }
   if (b.patient.email) {
     const ok = await sendMail({
-      to: `"${b.patient.name.replace(/"/g, '')}" <${b.patient.email}>`,
+      to: { name: b.patient.name, address: b.patient.email },
       replyTo: CFG.mailTo ? CFG.mailTo.split(',')[0].trim() : undefined,
       subject: `Appointment confirmed — ${b.id} · ${slot} | ${CFG.mailName}`,
       text: emailText(b, false),
@@ -274,6 +285,118 @@ async function sendBookingEmails(b, opts = {}) {
     if (ok) sent.push('customer');
   }
   return sent;
+}
+
+/* ---------------- Cancellation ---------------- */
+// Reasons offered on the booking page. Keep in step with CANCEL_REASONS in book.html
+const CANCEL_REASONS = [
+  "I can't make it at this time",
+  'I booked by mistake',
+  'I chose the wrong test',
+  'My doctor advised otherwise',
+  "I'm getting the test done elsewhere",
+  'Other reason'
+];
+const istTime = iso => new Date(iso).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' }) + ' IST';
+
+function cancelRows(b, forTeam) {
+  const c = b.cancelled;
+  return [
+    ['Patient', `${b.patient.name}, ${b.patient.age} yrs, ${b.patient.gender}`],
+    ['Was booked for', `${dayLabel(b.day)}, ${slotLabel(b.slot)}`],
+    ['Collection', b.mode === 'home' ? `Home collection: ${b.addr.line}${b.addr.land ? ', near ' + b.addr.land : ''} — ${b.addr.pin}` : 'Lab visit'],
+    ['Mobile', b.patient.phone],
+    ...(forTeam ? [['Email', b.patient.email || '—']] : []),
+    ['Tests', b.tests.map(t => t.name).join(', ')],
+    ['Total', `${inr(b.total)} ${c.was === 'paid' ? '(paid online)' : '(was payable at collection)'}`],
+    ['Reason', c.reason],
+    ...(c.note ? [['Details', c.note]] : []),
+    ['Cancelled', istTime(c.at)]
+  ];
+}
+function cancelIntro(b, forTeam) {
+  const paid = b.cancelled.was === 'paid';
+  return forTeam
+    ? `${b.patient.name} cancelled this booking on the website.${paid ? ` It was paid online (${inr(b.total)}): please arrange the refund.` : ''}`
+    : `Dear ${b.patient.name}, your booking with ${CFG.mailName} has been cancelled as you asked.${paid ? ` You paid ${inr(b.total)} online: we will contact you about your refund.` : ' Nothing is payable.'}`;
+}
+function cancelEmailHtml(b, forTeam) {
+  const rows = cancelRows(b, forTeam).map(([k, v]) => `<tr><td style="padding:9px 14px 9px 0;color:#6B625C;white-space:nowrap;vertical-align:top;border-bottom:1px solid #F1E9E3">${esc(k)}</td><td style="padding:9px 0;color:#24201D;font-weight:600;border-bottom:1px solid #F1E9E3">${esc(v)}</td></tr>`).join('');
+  const wa = CFG.contactPhone.replace(/\D/g, '');
+  return `<!doctype html><html><body style="margin:0;padding:0;background:#F6F1EC">
+<div style="background:#F6F1EC;padding:28px 12px;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  <div style="max-width:580px;margin:0 auto;background:#FFFFFF;border-radius:18px;overflow:hidden;border:1px solid #ECE4DE">
+    <div style="background:#B85C38;padding:22px 28px;color:#FFFFFF">
+      <div style="font-size:22px;font-weight:800;letter-spacing:-.3px">HealthyLife <span style="color:#FFE2D3">Labs</span></div>
+      <div style="font-size:13px;opacity:.9;margin-top:2px">Kyuki baat Accuracy ki hai</div>
+    </div>
+    <div style="padding:28px">
+      <div style="display:inline-block;background:#F8E5E3;color:#8E2F28;font-weight:700;font-size:13px;padding:6px 12px;border-radius:99px">&#10005; Booking cancelled</div>
+      <h1 style="margin:14px 0 8px;font-size:24px;line-height:1.25;color:#24201D">${forTeam ? 'Booking cancelled' : 'Your booking is cancelled'}</h1>
+      <p style="margin:0 0 20px;color:#4D443E;font-size:15px;line-height:1.55">${esc(cancelIntro(b, forTeam))}</p>
+      <div style="border:2px dashed #E9C9B8;border-radius:14px;padding:16px 18px;text-align:center;background:#FFF8F4">
+        <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#93452A;font-weight:700">Booking ID</div>
+        <div style="font-size:28px;font-weight:800;letter-spacing:1px;color:#24201D;margin-top:4px;font-family:Consolas,'Courier New',monospace;text-decoration:line-through">${esc(b.id)}</div>
+        <div style="font-size:13px;color:#6B625C;margin-top:4px">Was ${esc(dayLabel(b.day))} &middot; ${esc(slotLabel(b.slot))}</div>
+      </div>
+      <table role="presentation" style="width:100%;border-collapse:collapse;font-size:14.5px;margin-top:18px">${rows}</table>
+      ${forTeam ? '' : `<p style="margin:20px 0 0;font-size:14px;color:#4D443E;line-height:1.6">Cancelled by mistake, or need a new time? Book again on our website, or WhatsApp or call us on <a href="https://wa.me/${wa}" style="color:#B85C38;font-weight:700;text-decoration:none">${esc(CFG.contactPhone)}</a>.</p>`}
+    </div>
+    <div style="padding:16px 28px;background:#FAF6F2;border-top:1px solid #ECE4DE;font-size:12px;color:#8E8277;line-height:1.6">
+      ${forTeam ? 'Sent automatically by the booking website.' : 'If you added this appointment to your calendar, you can remove it.'}<br>
+      Issued ${esc(issuedAt())} &middot; ${esc(CFG.mailName)} &middot; ${esc(CFG.smtp.user || CFG.contactEmail)}
+    </div>
+  </div>
+</div></body></html>`;
+}
+function cancelEmailText(b, forTeam) {
+  return [
+    forTeam ? 'Booking cancelled' : `Booking cancelled — ${CFG.mailName}`, '',
+    cancelIntro(b, forTeam), '',
+    `Booking ID: ${b.id}`,
+    ...cancelRows(b, forTeam).map(([k, v]) => `${k}: ${v}`),
+    ...(forTeam ? [] : ['', `Cancelled by mistake, or need a new time? Book again on our website, or WhatsApp or call ${CFG.contactPhone}.`]),
+    '', `Issued ${issuedAt()}`
+  ].join('\n');
+}
+// Each email is tried on its own, so a failure sending one never stops the other
+async function sendCancelEmails(b) {
+  const sent = [];
+  const slot = `${dayLabel(b.day)}, ${slotLabel(b.slot)}`;
+  const tryMail = async (who, msg) => {
+    try { if (await sendMail(msg)) sent.push(who); } catch (e) { console.error(`[mail] cancellation email (${who}) failed for`, b.id, e.message || e); }
+  };
+  if (CFG.mailTo) {
+    await tryMail('team', {
+      to: CFG.mailTo, replyTo: b.patient.email || undefined,
+      subject: `Booking cancelled ${b.id} — ${b.patient.name}, ${slot}`,
+      text: cancelEmailText(b, true), html: cancelEmailHtml(b, true)
+    });
+  }
+  if (b.patient.email) {
+    await tryMail('customer', {
+      to: { name: b.patient.name, address: b.patient.email },
+      replyTo: CFG.mailTo ? CFG.mailTo.split(',')[0].trim() : undefined,
+      subject: `Booking cancelled — ${b.id} · ${slot} | ${CFG.mailName}`,
+      text: cancelEmailText(b, false), html: cancelEmailHtml(b, false)
+    });
+  }
+  return sent;
+}
+
+// Wrong booking ID / mobile pairs are counted per visitor, so numbers cannot be guessed by trying many
+const cancelMisses = new Map();
+const MISS_LIMIT = 8, MISS_WINDOW = 15 * 60e3;
+function recentMisses(ip) {
+  const now = Date.now();
+  const list = (cancelMisses.get(ip) || []).filter(t => now - t < MISS_WINDOW);
+  if (list.length) cancelMisses.set(ip, list); else cancelMisses.delete(ip);
+  return list.length;
+}
+function addMiss(ip) {
+  recentMisses(ip);
+  cancelMisses.set(ip, [...(cancelMisses.get(ip) || []), Date.now()]);
+  if (cancelMisses.size > 5000) for (const k of cancelMisses.keys()) recentMisses(k);   // forget old entries
 }
 
 /* Mark a booking paid exactly once, then email. Safe to call from both verify and webhook. */
@@ -306,7 +429,8 @@ function validateOrder(body) {
   const ids = Array.isArray(body.tests) ? [...new Set(body.tests.map(Number))] : [];
   if (!ids.length || ids.length > 50 || ids.some(i => !Number.isInteger(i) || !CATALOGUE[i])) errs.push('tests');
   const p = body.patient || {};
-  const name = String(p.name || '').trim();
+  const oneLine = v => String(v || '').replace(/\s+/g, ' ').trim();   // no line breaks or tabs in names and addresses
+  const name = oneLine(p.name);
   const age = String(p.age || '').trim();
   const phone = String(p.phone || '').replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '');
   const email = String(p.email || '').trim();
@@ -318,7 +442,7 @@ function validateOrder(body) {
   const mode = body.mode === 'lab' ? 'lab' : body.mode === 'home' ? 'home' : null;
   if (!mode) errs.push('mode');
   const a = body.addr || {};
-  const addr = { line: String(a.line || '').trim().slice(0, 300), pin: String(a.pin || '').trim(), land: String(a.land || '').trim().slice(0, 120) };
+  const addr = { line: oneLine(a.line).slice(0, 300), pin: String(a.pin || '').trim(), land: oneLine(a.land).slice(0, 120) };
   if (mode === 'home' && (addr.line.length < 6 || !/^[1-9]\d{5}$/.test(addr.pin))) errs.push('addr');
   const day = String(body.day || '');
   const slot = String(body.slot || '');
@@ -431,6 +555,61 @@ app.post('/api/bookings', async (req, res) => {
       patient: { name: bk.patient.name, email: bk.patient.email }, mode: bk.mode, day: bk.day, slot: bk.slot,
       emailed: bk.emailed || []
     }
+  });
+});
+
+// Cancel a booking: needs the booking ID and the mobile number it was booked with, plus a reason.
+// Emails the lab and the patient once; asking again for a cancelled booking changes nothing.
+app.post('/api/bookings/:id/cancel', async (req, res) => {
+  const ip = req.ip || 'unknown';
+  if (recentMisses(ip) >= MISS_LIMIT) {
+    return res.status(429).json({ error: 'too_many', message: `Too many tries. Please wait 15 minutes, or WhatsApp or call us on ${CFG.contactPhone}.` });
+  }
+  const id = String(req.params.id || '').toUpperCase();
+  const body = req.body || {};
+  const phone = String(body.phone || '').replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '');
+  const reason = String(body.reason || '');
+  const note = String(body.note || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+  const errs = [];
+  if (!/^HL-[0-9A-Z-]{4,30}$/.test(id)) errs.push('id');
+  if (!/^[6-9]\d{9}$/.test(phone)) errs.push('phone');
+  if (!CANCEL_REASONS.includes(reason)) errs.push('reason');
+  else if (reason === 'Other reason' && note.length < 3) errs.push('note');
+  if (errs.length) return res.status(400).json({ error: 'invalid', fields: errs, message: 'Please choose a reason and enter the mobile number you booked with.' });
+
+  const r = await serial(async () => {
+    const all = await readAll();
+    const b = all.find(x => x.id === id);
+    if (!b || b.status === 'pending_payment' || !b.patient || b.patient.phone !== phone) return { error: 'no_match' };
+    if (b.status === 'cancelled') return { booking: b, already: true };
+    if (slotTime(b.day, b.slot) <= Date.now()) return { error: 'too_late' };
+    b.cancelled = { at: new Date().toISOString(), reason, note, was: b.status };
+    b.status = 'cancelled';
+    await writeAll(all);
+    return { booking: b };
+  });
+  if (r.error === 'no_match') {
+    addMiss(ip);
+    return res.status(404).json({ error: 'no_match', message: 'This mobile number does not match the booking. Please enter the number you booked with.' });
+  }
+  if (r.error === 'too_late') {
+    return res.status(409).json({ error: 'too_late', message: `This appointment time has already started, so it can no longer be cancelled here. Please WhatsApp or call us on ${CFG.contactPhone}.` });
+  }
+  const b = r.booking;
+  let emailed = b.cancelled.emailed || [];
+  if (!r.already) {
+    emailed = await sendCancelEmails(b);
+    await serial(async () => {
+      const all = await readAll();
+      const x = all.find(y => y.id === id);
+      if (x && x.cancelled) { x.cancelled.emailed = emailed; await writeAll(all); }
+    });
+  }
+  res.json({
+    ok: true,
+    already: !!r.already,
+    booking: { id: b.id, status: 'cancelled', cancelled: { at: b.cancelled.at, reason: b.cancelled.reason, note: b.cancelled.note }, patient: { name: b.patient.name, email: b.patient.email } },
+    emailed
   });
 });
 

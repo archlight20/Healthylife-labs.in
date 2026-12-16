@@ -160,7 +160,7 @@ function emailHtml(b, forTeam) {
   <div style="max-width:580px;margin:0 auto;background:#FFFFFF;border-radius:18px;overflow:hidden;border:1px solid #ECE4DE">
     <div style="background:#B85C38;padding:22px 28px;color:#FFFFFF">
       <div style="font-size:22px;font-weight:800;letter-spacing:-.3px">HealthyLife <span style="color:#FFE2D3">Labs</span></div>
-      <div style="font-size:13px;opacity:.9;margin-top:2px">Kyuki baat Accuracy ki hai</div>
+      <div style="font-size:13px;opacity:.9;margin-top:2px">Jahan har boond kuch kehti hai.</div>
     </div>
     <div style="padding:28px">
       ${forTeam ? '' : '<div style="display:inline-block;background:#E6F1EB;color:#1E5B4A;font-weight:700;font-size:13px;padding:6px 12px;border-radius:99px">&#10003; Appointment confirmed</div>'}
@@ -328,7 +328,7 @@ function cancelEmailHtml(b, forTeam) {
   <div style="max-width:580px;margin:0 auto;background:#FFFFFF;border-radius:18px;overflow:hidden;border:1px solid #ECE4DE">
     <div style="background:#B85C38;padding:22px 28px;color:#FFFFFF">
       <div style="font-size:22px;font-weight:800;letter-spacing:-.3px">HealthyLife <span style="color:#FFE2D3">Labs</span></div>
-      <div style="font-size:13px;opacity:.9;margin-top:2px">Kyuki baat Accuracy ki hai</div>
+      <div style="font-size:13px;opacity:.9;margin-top:2px">Jahan har boond kuch kehti hai.</div>
     </div>
     <div style="padding:28px">
       <div style="display:inline-block;background:#F8E5E3;color:#8E2F28;font-weight:700;font-size:13px;padding:6px 12px;border-radius:99px">&#10005; Booking cancelled</div>

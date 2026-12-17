@@ -802,6 +802,16 @@ body {
               <input id="fEmail" type="email" autocomplete="email" placeholder="For the report copy">
               <span class="err">That email doesn't look right.</span>
             </div>
+            <div class="field" data-f="height">
+              <label for="fHeight">Height <span class="opt">(cm, optional)</span></label>
+              <input id="fHeight" inputmode="decimal" maxlength="5" placeholder="e.g. 165">
+              <span class="err">Enter height in cm, between 30 and 250.</span>
+            </div>
+            <div class="field" data-f="weight">
+              <label for="fWeight">Weight <span class="opt">(kg, optional)</span></label>
+              <input id="fWeight" inputmode="decimal" maxlength="5" placeholder="e.g. 62">
+              <span class="err">Enter weight in kg, between 1 and 300.</span>
+            </div>
           </form>
         </div>
 
@@ -964,7 +974,7 @@ body {
     q: '',
     cat: 'popular',
     limit: 40,
-    patient: { name: '', age: '', gender: '', phone: '', email: '' },
+    patient: { name: '', age: '', gender: '', phone: '', email: '', height: '', weight: '' },   // height (cm) and weight (kg) are optional
     mode: 'home',
     addr: { line: '', pin: '', land: '' },
     day: null,             // ISO date
@@ -1081,7 +1091,9 @@ body {
   }
 
   /* ---------- Step 2: patient ---------- */
-  const P = { name: $('#fName'), age: $('#fAge'), phone: $('#fPhone'), email: $('#fEmail') };
+  const P = { name: $('#fName'), age: $('#fAge'), phone: $('#fPhone'), email: $('#fEmail'), height: $('#fHeight'), weight: $('#fWeight') };
+  // optional measurement: empty, or a number with at most one decimal inside the range
+  const measure = (v, min, max) => !v || (/^\d{1,3}(\.\d)?$/.test(v) && +v >= min && +v <= max);
   const field = k => $(`.field[data-f="${k}"]`);
   const validators = {
     name: () => state.patient.name.trim().length >= 2,
@@ -1089,6 +1101,8 @@ body {
     gender: () => !!state.patient.gender,
     phone: () => /^[6-9]\d{9}$/.test(state.patient.phone.replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '')),
     email: () => !state.patient.email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.patient.email),
+    height: () => measure(state.patient.height, 30, 250),
+    weight: () => measure(state.patient.weight, 1, 300),
     addr: () => state.mode !== 'home' || state.addr.line.trim().length >= 6,
     pin: () => state.mode !== 'home' || /^[1-9]\d{5}$/.test(state.addr.pin)
   };
@@ -1098,12 +1112,16 @@ body {
   for (const k of Object.keys(P)) {
     P[k].addEventListener('input', () => {
       if (k === 'age') P.age.value = P.age.value.replace(/\D/g, '');
+      // height and weight: digits and one decimal point (a comma counts as the point)
+      if (k === 'height' || k === 'weight') P[k].value = P[k].value.replace(/,/g, '.').replace(/[^\d.]/g, '').replace(/(\..*)\./g, '$1');
       state.patient[k] = P[k].value;
       showErr(k);
       renderSummary();
     });
     P[k].addEventListener('blur', () => { touched.add(k); showErr(k); });
   }
+  // "165." becomes "165" when leaving the box
+  for (const k of ['height', 'weight']) P[k].addEventListener('blur', () => { P[k].value = P[k].value.replace(/\.$/, ''); state.patient[k] = P[k].value; showErr(k); renderSummary(); });
   $('#fGender').addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
@@ -1203,7 +1221,7 @@ body {
   const total = () => subtotal() - discount();
   const stepValid = {
     1: () => state.sel.length > 0,
-    2: () => ['name', 'age', 'gender', 'phone', 'email'].every(k => validators[k]()),
+    2: () => ['name', 'age', 'gender', 'phone', 'email', 'height', 'weight'].every(k => validators[k]()),
     3: () => validators.addr() && validators.pin() && !!state.day && !!state.slot && slotOpen(state.day, state.slot),
     4: () => true
   };
@@ -1239,7 +1257,7 @@ body {
     if (state.step === 'done') return;
     if (!stepValid[state.step]()) {
       // reveal what's missing
-      if (state.step === 2) ['name', 'age', 'gender', 'phone', 'email'].forEach(k => { touched.add(k); showErr(k); });
+      if (state.step === 2) ['name', 'age', 'gender', 'phone', 'email', 'height', 'weight'].forEach(k => { touched.add(k); showErr(k); });
       if (state.step === 3) ['addr', 'pin'].forEach(k => { touched.add(k); showErr(k); });
       const bad = $('.field.bad input, .field.bad textarea, .field.bad button');
       if (bad) bad.focus();
@@ -1313,7 +1331,7 @@ body {
       <div class="rev-b"><div class="rh"><span>Tests</span><button type="button" data-go="1">Edit</button></div>
         <div class="rv">${state.sel.map(id => { const t = byId.get(id); return `${esc(t.name)} <span class="m">· ${inr(t.price)}</span>`; }).join('<br>')}</div></div>
       <div class="rev-b"><div class="rh"><span>Patient</span><button type="button" data-go="2">Edit</button></div>
-        <div class="rv">${esc(p.name.trim())} <span class="m">· ${esc(p.age)} yrs · ${esc(p.gender)}</span><br><span class="m">${esc(p.phone)}${p.email ? ' · ' + esc(p.email) : ''}</span></div></div>
+        <div class="rv">${esc(p.name.trim())} <span class="m">· ${esc(p.age)} yrs · ${esc(p.gender)}${p.height ? ' · ' + esc(p.height) + ' cm' : ''}${p.weight ? ' · ' + esc(p.weight) + ' kg' : ''}</span><br><span class="m">${esc(p.phone)}${p.email ? ' · ' + esc(p.email) : ''}</span></div></div>
       <div class="rev-b"><div class="rh"><span>Collection</span><button type="button" data-go="3">Edit</button></div>
         <div class="rv">${where}<br>${fmtDay(state.day)} at ${slotLabel(state.slot)}</div></div>`;
   }
@@ -1424,6 +1442,7 @@ body {
       '',
       '*Patient*',
       `${flat(p.name)} · ${flat(p.age)} yrs · ${flat(p.gender)}`,
+      ...(p.height || p.weight ? [[p.height ? `Height: ${flat(p.height)} cm` : '', p.weight ? `Weight: ${flat(p.weight)} kg` : ''].filter(Boolean).join(' · ')] : []),
       `Phone: ${flat(p.phone)}`,
       ...(flat(p.email) ? [`Email: ${flat(p.email)}`] : []),
       '',

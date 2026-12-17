@@ -136,6 +136,8 @@ const issuedAt = () => new Date().toLocaleString('en-IN', { dateStyle: 'medium',
 function bookingRows(b, forTeam) {
   return [
     ['Patient', `${b.patient.name}, ${b.patient.age} yrs, ${b.patient.gender}`],
+    ...(b.patient.height ? [['Height', `${b.patient.height} cm`]] : []),
+    ...(b.patient.weight ? [['Weight', `${b.patient.weight} kg`]] : []),
     ['Date', dayLabel(b.day)],
     ['Time', slotLabel(b.slot)],
     ['Collection', b.mode === 'home' ? 'Home collection' : 'Lab visit'],
@@ -439,6 +441,13 @@ function validateOrder(body) {
   if (!['Female', 'Male', 'Other'].includes(p.gender)) errs.push('gender');
   if (!/^[6-9]\d{9}$/.test(phone)) errs.push('phone');
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errs.push('email');
+  // optional height (cm) and weight (kg): empty, or a number with at most one decimal inside the range
+  const measure = v => String(v == null ? '' : v).trim().replace(',', '.').replace(/\.$/, '');
+  const height = measure(p.height);
+  const weight = measure(p.weight);
+  const inRange = (v, min, max) => !v || (/^\d{1,3}(\.\d)?$/.test(v) && +v >= min && +v <= max);
+  if (!inRange(height, 30, 250)) errs.push('height');
+  if (!inRange(weight, 1, 300)) errs.push('weight');
   const mode = body.mode === 'lab' ? 'lab' : body.mode === 'home' ? 'home' : null;
   if (!mode) errs.push('mode');
   const a = body.addr || {};
@@ -462,7 +471,7 @@ function validateOrder(body) {
       discountPercent: DISCOUNT_PERCENT,
       discount,
       total: subtotal - discount,
-      patient: { name, age, gender: p.gender, phone, email },
+      patient: { name, age, gender: p.gender, phone, email, ...(height ? { height } : {}), ...(weight ? { weight } : {}) },
       mode,
       addr: mode === 'home' ? addr : null,
       day,

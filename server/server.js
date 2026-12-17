@@ -41,7 +41,13 @@ const CFG = {
     user: env('SMTP_USER'),
     pass: env('SMTP_PASS')
   },
-  dataDir: env('DATA_DIR', path.join(ROOT, 'data'))
+  dataDir: env('DATA_DIR', path.join(ROOT, 'data')),
+  // Behind a hosting proxy (Render, Railway, nginx…) set TRUST_PROXY=1, so each visitor's own address and https are seen
+  trustProxy: env('TRUST_PROXY'),
+  // FORCE_HTTPS=true sends every plain-http visit to https (for the live site; leave off for local testing)
+  forceHttps: env('FORCE_HTTPS') === 'true',
+  // Most bookings one visitor can make in an hour (stops inbox flooding and bulk emails to strangers)
+  bookingsPerHour: Math.max(1, Number(env('BOOKINGS_PER_HOUR', '10')) || 10)
 };
 const paymentsReady = () => !!(CFG.keyId && CFG.keySecret);
 
@@ -440,7 +446,7 @@ function validateOrder(body) {
   if (!/^\d{1,3}$/.test(age) || +age > 120) errs.push('age');
   if (!['Female', 'Male', 'Other'].includes(p.gender)) errs.push('gender');
   if (!/^[6-9]\d{9}$/.test(phone)) errs.push('phone');
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errs.push('email');
+  if (email && (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) errs.push('email');
   // optional height (cm) and weight (kg): empty, or a number with at most one decimal inside the range
   const measure = v => String(v == null ? '' : v).trim().replace(',', '.').replace(/\.$/, '');
   const height = measure(p.height);
@@ -483,11 +489,62 @@ function validateOrder(body) {
 /* ---------------- App ---------------- */
 const app = express();
 app.disable('x-powered-by');
+if (CFG.trustProxy) app.set('trust proxy', /^\d+$/.test(CFG.trustProxy) ? Number(CFG.trustProxy) : CFG.trustProxy === 'true' ? true : CFG.trustProxy);
+
+// Security headers on every response. The pages carry their own inline scripts and styles, so those are allowed;
+// everything else must come from this site, apart from Razorpay's checkout (used only when online payment is on).
+const RZP = 'https://checkout.razorpay.com https://*.razorpay.com';
+const cspFor = secure => [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline' ${RZP}`,
+  "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' data: ${RZP}`,
+  "font-src 'self'",
+  `connect-src 'self' ${RZP}`,
+  `frame-src 'self' ${RZP}`,              // the intro preview page shows the site in a frame
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",            // other websites cannot show these pages inside a frame
+  ...(secure ? ['upgrade-insecure-requests'] : [])
+].join('; ');
+let proxyWarned = false;
 app.use((req, res, next) => {
-  res.set('X-Content-Type-Options', 'nosniff');
-  res.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  if (!CFG.trustProxy && !proxyWarned && req.get('x-forwarded-for')) {
+    proxyWarned = true;
+    console.warn('[security] Requests arrive through a proxy. Set TRUST_PROXY=1 in .env so visitor limits and https work per visitor.');
+  }
+  if (CFG.forceHttps && !req.secure) {
+    const host = req.get('host') || '';
+    if (!/^[a-z0-9.-]+(:\d{1,5})?$/i.test(host)) return res.status(400).type('text').send('Bad request.');
+    if (req.method === 'GET' || req.method === 'HEAD') return res.redirect(301, `https://${host}${req.originalUrl}`);
+    return res.status(403).json({ error: 'https_required', message: 'Please use the https address of this site.' });
+  }
+  res.set({
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    'X-Frame-Options': 'SAMEORIGIN',
+    'Content-Security-Policy': cspFor(req.secure),
+    'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), usb=(), payment=(self "https://api.razorpay.com" "https://checkout.razorpay.com")',
+    'Cross-Origin-Opener-Policy': 'same-origin-allow-popups'
+  });
+  if (req.secure) res.set('Strict-Transport-Security', 'max-age=31536000');   // browsers then refuse plain http for a year
   next();
 });
+
+// Bookings per visitor per hour (counts only bookings that passed every check)
+const bookingHits = new Map();
+const BOOK_WINDOW = 60 * 60e3;
+function bookingAllowed(ip) {
+  const now = Date.now();
+  const list = (bookingHits.get(ip) || []).filter(t => now - t < BOOK_WINDOW);
+  if (list.length >= CFG.bookingsPerHour) { bookingHits.set(ip, list); return false; }
+  list.push(now);
+  bookingHits.set(ip, list);
+  if (bookingHits.size > 5000) for (const [k, v] of bookingHits) if (!v.some(t => now - t < BOOK_WINDOW)) bookingHits.delete(k);
+  return true;
+}
+const tooManyBookings = res => res.status(429).json({ error: 'too_many', message: `Several bookings have been made from this connection in the last hour. Please try again later, or WhatsApp or call us on ${CFG.contactPhone}.` });
 
 // Webhook needs the raw body for signature checking, so it is registered before express.json()
 app.post('/api/razorpay/webhook', express.raw({ type: '*/*', limit: '1mb' }), async (req, res) => {
@@ -521,6 +578,7 @@ app.post('/api/orders', async (req, res) => {
   if (!paymentsReady()) return res.status(503).json({ error: 'payments_not_configured', message: 'Online payment is not set up yet.' });
   const v = validateOrder(req.body || {});
   if (v.errs) return res.status(400).json({ error: 'invalid', fields: v.errs, message: 'Some booking details are missing or invalid.' });
+  if (!bookingAllowed(req.ip || 'unknown')) return tooManyBookings(res);
   const id = 'HL-' + v.order.day.replace(/-/g, '').slice(2) + '-' + crypto.randomBytes(3).toString('hex').toUpperCase();
   const amountPaise = v.order.total * 100;
   try {
@@ -547,6 +605,7 @@ app.post('/api/orders', async (req, res) => {
 app.post('/api/bookings', async (req, res) => {
   const v = validateOrder(req.body || {});
   if (v.errs) return res.status(400).json({ error: 'invalid', fields: v.errs, message: 'Some booking details are missing or invalid.' });
+  if (!bookingAllowed(req.ip || 'unknown')) return tooManyBookings(res);
   const id = 'HL-' + v.order.day.replace(/-/g, '').slice(2) + '-' + crypto.randomBytes(3).toString('hex').toUpperCase();
   const bk = { id, createdAt: new Date().toISOString(), status: 'confirmed', ...v.order, payment: { method: 'pay_at_collection' } };
   try {
@@ -654,7 +713,24 @@ app.use('/assets', express.static(path.join(ROOT, 'assets'), {
 }));
 app.get(['/', '/index.html'], (req, res) => res.sendFile(path.join(ROOT, 'index.html')));
 app.get('/book.html', (req, res) => res.sendFile(path.join(ROOT, 'book.html')));
-app.use((req, res) => res.status(404).send('Not found'));
+// Any other address: people get the site's "page not found" page (the same 404.html static hosts use); missing files get plain text
+app.use((req, res) => {
+  res.status(404);
+  if ((req.method === 'GET' || req.method === 'HEAD') && !req.path.startsWith('/assets/') && req.accepts(['html', 'text']) === 'html') {
+    return res.sendFile(path.join(ROOT, '404.html'), err => { if (err && !res.headersSent) res.status(404).type('text').send('Not found'); });
+  }
+  res.type('text').send('Not found');
+});
+
+// Any error (broken JSON, a request too large, a bad address…) gets a short answer: never a stack trace or file paths
+app.use((err, req, res, next) => {
+  const status = Number(err.status || err.statusCode) >= 400 ? Number(err.status || err.statusCode) : 500;
+  if (status >= 500) console.error('[error]', req.method, req.originalUrl, err);
+  if (res.headersSent) return next(err);
+  const text = { 400: 'Bad request.', 403: 'Forbidden.', 404: 'Not found.', 413: 'Request too large.' }[status] || (status < 500 ? 'Bad request.' : 'Something went wrong. Please try again.');
+  if (req.path.startsWith('/api/')) return res.status(status).json({ error: status < 500 ? 'bad_request' : 'server_error', message: text });
+  res.status(status).type('text').send(text);
+});
 
 // node server/server.js --test-email someone@example.com : sends a sample appointment email and exits
 const testIdx = process.argv.indexOf('--test-email');

@@ -211,14 +211,14 @@ h1, h2, h3 { color: var(--deep); text-wrap: balance; letter-spacing: -.03em; }
 .hero { overflow-x: clip; margin-top: -74px; padding-top: 130px; isolation: isolate; }
 .live { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }
 .hero-g { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); gap: 48px; align-items: center; }
-.h-copy { padding: 10px 0 40px; position: relative; z-index: 2; }
+.h-copy { padding: 10px 0 40px; position: relative; z-index: 3; }   /* above the facts row (z 2), so the search results list is never under it */
 .hero .tagline { font-size: 15px; font-weight: 500; color: var(--mint); letter-spacing: .01em; }
 .hero h1 { font-size: clamp(48px, 6.6vw, 92px); line-height: .96; letter-spacing: -.058em; font-weight: 800; margin: 18px 0 24px; color: #fff; }
 .hero h1 .acc { color: var(--mint); white-space: nowrap; }
 .hero h1 .dot { margin-left: -.07em; }  /* the full stop sits close to "hai" at display sizes */
 .hero .lede { font-size: 19px; line-height: 1.6; color: var(--on-dark); max-width: 520px; }
 
-.bsearch { position: relative; margin-top: 36px; max-width: 580px; }
+.bsearch { position: relative; z-index: 5; margin-top: 36px; max-width: 580px; }   /* its results list opens over the buttons below it */
 .bsearch form { display: flex; align-items: center; background: var(--surf); border-radius: 18px; padding: 7px; box-shadow: 0 24px 50px -24px rgba(0, 0, 0, .6); transition: box-shadow .3s; }
 .bsearch form:focus-within { box-shadow: 0 0 0 5px rgba(166, 239, 233, .3), 0 24px 50px -24px rgba(0, 0, 0, .6); }
 .bsearch .si { display: grid; place-items: center; padding: 0 4px 0 12px; color: var(--mut); }
@@ -555,7 +555,7 @@ footer .base { margin-top: 64px; display: flex; justify-content: space-between; 
 .blk { position: sticky; top: 0; }
 .blk.cov { will-change: transform; }   /* being covered: shrink on the compositor, no repaint */
 .blk.cov::after { will-change: opacity; }
-.blk.gone { opacity: 0; }   /* fully covered: nothing to paint, but still reachable by keyboard */
+.blk.gone { opacity: 0; pointer-events: none; }   /* fully covered: nothing to paint or click, but still reachable by keyboard */
 .blk-pt { display: block; height: 0; }
 .blk ~ .blk { border-radius: 34px 34px 0 0; box-shadow: 0 -20px 44px -22px rgba(3, 76, 89, .3); }
 .motion .blk.cov { transform: scale(calc(1 - var(--cv, 0) * .05)); transform-origin: 50% calc(100% - 50vh); }
@@ -1779,6 +1779,10 @@ footer .base { margin-top: 64px; display: flex; justify-content: space-between; 
           (res.length > 8 ? `<span class="more">${res.length - 8} more match${res.length - 8 === 1 ? '' : 'es'}. Keep typing to narrow it down.</span>` : '')
         : `<span class="empty">No test matches “${esc(q)}”. <a href="book.html">Browse all tests</a></span>`;
       dd.classList.add('on');
+      // keep the whole list on screen (the hero does not scroll away), scrolling inside it when it is longer
+      const bar = $('.mbar'), barH = bar && getComputedStyle(bar).display !== 'none' ? bar.offsetHeight : 0;
+      const room = innerHeight - barH - box.getBoundingClientRect().bottom - 24;
+      dd.style.maxHeight = room >= 160 ? Math.min(440, room) + 'px' : '';
     };
     box._render = render;
     inp.addEventListener('input', render);
@@ -1806,7 +1810,8 @@ footer .base { margin-top: 64px; display: flex; justify-content: space-between; 
       const a = $('a[role="option"]', dd);
       if (a) location.href = a.getAttribute('href'); else inp.focus();
     });
-    document.addEventListener('click', e => { if (!box.contains(e.target)) dd.classList.remove('on'); });
+    // a click elsewhere closes the list (but not a "Popular:" pick, which has just filled the box and opened it)
+    document.addEventListener('click', e => { if (!box.contains(e.target) && !e.target.closest('.sugg [data-q]')) dd.classList.remove('on'); });
   });
 
   $$('.sugg [data-q]').forEach(b => b.addEventListener('click', () => {

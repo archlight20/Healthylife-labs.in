@@ -9,11 +9,11 @@
     "test-email": "node server/server.js --test-email"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "dependencies": {
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
-    "nodemailer": "^7.0.10"
+    "nodemailer": "^10.6.7"
   }
 }

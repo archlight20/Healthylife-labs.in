@@ -849,6 +849,7 @@ body {
           <div class="days" id="days" role="radiogroup" aria-label="Collection day"></div>
           <p class="sec-l">Time</p>
           <div class="slots" id="slots" role="radiogroup" aria-label="Collection time"></div>
+          <p class="note" id="slotErr" role="alert" hidden><span aria-hidden="true">!</span><span id="slotErrTxt"></span></p>
           <p class="note" id="fastNote" hidden>
             <span aria-hidden="true">◐</span>
             <span>Some of your tests usually need fasting (typically 8–12 hours, water is fine). An early-morning slot is easiest.</span>
@@ -858,7 +859,7 @@ body {
         <!-- Step 4 -->
         <div class="card panel" data-panel="4" hidden>
           <h2>Review & confirm <span class="soft">— nearly there</span></h2>
-          <p class="sub">Check the details below, then confirm. Your booking is confirmed and emailed straight away, then WhatsApp opens with these details ready to send to the lab. Payment is collected at the time of sample collection.</p>
+          <p class="sub">Check the details below, then confirm. Your booking is saved straight away and WhatsApp opens with these details ready to send to the lab. Payment is collected at the time of sample collection.</p>
           <div class="rev" id="review"></div>
           <p class="note" id="payErr" role="alert" hidden><span aria-hidden="true">!</span><span id="payErrTxt"></span></p>
         </div>
@@ -889,7 +890,7 @@ body {
         <div class="total" id="totBox"><span id="totLbl">Total</span><div class="amt"><b id="tot">₹0</b><s id="was" hidden></s><em id="off" hidden></em></div></div>
         <button class="primary" type="button" id="next" disabled>Continue</button>
         <button class="back" type="button" id="prev" hidden>← Back</button>
-        <p class="hint" id="payHint">Pay at sample collection · Confirmation by email &amp; WhatsApp</p>
+        <p class="hint" id="payHint">Pay at sample collection · Confirmation via WhatsApp</p>
       </aside>
     </div>
   </section>
@@ -919,7 +920,7 @@ body {
         <input id="cxPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="16" placeholder="10-digit mobile number">
         <span class="err">Enter the 10-digit mobile number used for this booking.</span>
       </div>
-      <p class="cx-how">The lab and you are told by email. WhatsApp then opens with the cancellation ready to send to Healthylife Lab: send it from the WhatsApp on this number.</p>
+      <p class="cx-how">Your booking is cancelled on the website, then WhatsApp opens with the cancellation ready to send to Healthylife Lab: send it from the WhatsApp on this number.</p>
       <p class="note" id="cxErr" role="alert" hidden><span aria-hidden="true">!</span><span id="cxErrTxt"></span></p>
       <div class="acts">
         <button class="btn" type="button" id="cxKeep">Keep booking</button>
@@ -1203,6 +1204,7 @@ body {
     if (state.slot && !slotOpen(state.day, state.slot)) state.slot = null;
     $$('#days .day').forEach(x => x.setAttribute('aria-checked', String(x === b)));
     renderSlots();
+    if (!$('#slotErr').hidden) showSlotErr();
     renderSummary();
   });
   $('#slots').addEventListener('click', e => {
@@ -1210,8 +1212,18 @@ body {
     if (!b || b.disabled) return;
     state.slot = b.dataset.s;
     $$('#slots .slot').forEach(x => x.setAttribute('aria-checked', String(x === b)));
+    if (!$('#slotErr').hidden) showSlotErr();
     renderSummary();
   });
+  // Continue without a day and time says what is missing (and the message goes once both are chosen)
+  function showSlotErr() {
+    const msg = !state.day ? 'Please choose a day and a time for the collection.'
+      : !state.slot ? 'Please choose a time for the collection.'
+      : !slotOpen(state.day, state.slot) ? 'That time is no longer available. Please choose another time.' : '';
+    $('#slotErrTxt').textContent = msg;
+    $('#slotErr').hidden = !msg;
+    return !!msg;
+  }
 
   /* ---------- Steps ---------- */
   // Booking discount, applied to every booking at checkout. Keep in step with DISCOUNT_PERCENT in server/server.js
@@ -1259,8 +1271,10 @@ body {
       // reveal what's missing
       if (state.step === 2) ['name', 'age', 'gender', 'phone', 'email', 'height', 'weight'].forEach(k => { touched.add(k); showErr(k); });
       if (state.step === 3) ['addr', 'pin'].forEach(k => { touched.add(k); showErr(k); });
+      const slotMissing = state.step === 3 && showSlotErr();
       const bad = $('.field.bad input, .field.bad textarea, .field.bad button');
       if (bad) bad.focus();
+      else if (slotMissing) $('#slotErr').scrollIntoView({ block: 'center', behavior: 'smooth' });
       return;
     }
     if (state.step === 4) return confirmBooking();
@@ -1399,7 +1413,7 @@ body {
       const data = await res.json();
       return bookingDone(data.booking);
     }
-    if (res && res.status === 400) {
+    if (res && (res.status === 400 || res.status === 429)) {   // invalid details, or too many bookings from this connection
       const data = await res.json().catch(() => ({}));
       throw new Error(data.message || 'Some booking details are missing or invalid.');
     }
@@ -1524,12 +1538,10 @@ body {
     saveBookings(all);
 
     const mailed = bk.local
-      ? ' <i>(Saved in this browser only: the booking server is not running, so no email was sent.)</i>'
+      ? ' <i>(Saved in this browser only: the booking server is not running.)</i>'
       : bk.emailed && bk.emailed.includes('customer') && bk.patient.email
-        ? ` Your appointment confirmation has been emailed to <b>${esc(bk.patient.email)}</b>. Keep it as your appointment proof.`
-        : bk.patient.email
-          ? ' Please note your booking ID: the confirmation email could not be sent just now.'
-          : ' Please note your booking ID and show it at sample collection.';
+        ? ` Your appointment confirmation has been emailed to <b>${esc(bk.patient.email)}</b>.`
+        : ' Please note your booking ID and send the details below on WhatsApp.';
     const payTxt = booking.status === 'paid' ? `Paid ${inr(booking.total)}.` : `Total ${inr(booking.total)}, payable at collection.`;
     $('#doneId').textContent = 'Booking ID  ' + bk.id;
     $('#doneTxt').innerHTML = `${booking.tests.length} test${booking.tests.length === 1 ? '' : 's'} for <b>${esc(booking.patient.name)}</b>, ${booking.mode === 'home' ? 'collected at home' : 'at the lab'} on <b>${fmtDay(booking.day)}</b> at <b>${slotLabel(booking.slot)}</b>. ${payTxt}${mailed}`;
@@ -1581,7 +1593,7 @@ body {
         <div class="date"><b>${d.getDate()}</b><span>${d.toLocaleDateString('en-IN', { month: 'short' })}</span></div>
         <div>
           <div class="bt">${esc(names[0])}${names.length > 1 ? ` <span style="color:var(--grey);font-weight:400">+ ${names.length - 1} more</span>` : ''}</div>
-          <div class="bm">${esc(b.patient.name)} · ${b.mode === 'home' ? 'Home collection' : 'Lab visit'} · ${fmtDay(b.day)}, ${slotLabel(b.slot)}<br>${b.id}</div>
+          <div class="bm">${esc(b.patient.name)} · ${b.mode === 'home' ? 'Home collection' : 'Lab visit'} · ${fmtDay(b.day)}, ${slotLabel(b.slot)}<br>${esc(b.id)}</div>
         </div>
         <div class="br">
           <b>${inr(b.total)}</b>
@@ -1726,14 +1738,14 @@ body {
     const emailed = data.emailed || [];
     const email = (data.booking && data.booking.patient && data.booking.patient.email) || x.patient.email || '';
     const mailTxt = noServer
-      ? ' <i>(Saved in this browser only: the booking server is not running, so no email was sent. Please send the WhatsApp message so the lab knows.)</i>'
+      ? ' <i>(Saved in this browser only: the booking server is not running. Please send the WhatsApp message so the lab knows.)</i>'
       : data.already
         ? ' It had already been cancelled.'
         : emailed.includes('customer') && email
           ? ` A cancellation email has been sent to <b>${esc(email)}</b>${emailed.includes('team') ? ' and to the lab' : ''}.`
           : emailed.includes('team')
             ? ' The lab has been emailed.'
-            : ' The cancellation is saved, but the email could not be sent just now.';
+            : ' Please send the WhatsApp message below so the lab knows.';
     const waTxt = waOpened
       ? 'WhatsApp has opened with your cancellation addressed to Healthylife Lab (+91 72497 03817). Tap Send there to tell the lab. If it did not open, use the button below.'
       : 'Tell Healthylife Lab (+91 72497 03817) on WhatsApp: tap the button below, then tap Send.';
@@ -1756,6 +1768,8 @@ body {
     $('#cxDone').hidden = true;   // the last cancellation notice is not shown again on a later visit
     if (mine) renderMine();
     if (!mine && state.step === 'done') $('#again').click();
+    // the address follows the tab, so refreshing the page stays on it
+    try { if ((location.hash === '#mine') !== mine) history.replaceState(history.state, '', location.pathname + location.search + (mine ? '#mine' : '')); } catch (e) { /* file:// or old browser */ }
   }
   $('#tabNew').addEventListener('click', () => showTab('new'));
   $('#tabMine').addEventListener('click', () => showTab('mine'));

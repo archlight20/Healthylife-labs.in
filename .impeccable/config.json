@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-12-19T18:01:30.588Z",
+        "reason": "Claude: Arial in src/worker.js is the fallback in an email template; email clients cannot load web fonts, so a web-safe stack is required (same template as server/server.js)"
+      }
+    ]
+  }
+}

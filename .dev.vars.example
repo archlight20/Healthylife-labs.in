@@ -1,0 +1,4 @@
+# Secrets for testing the Worker on your own computer (npm run cf:dev).
+# Copy this file to .dev.vars and fill it in. Never commit .dev.vars.
+# On the live site, set the same value once with:  npx wrangler secret put SMTP_PASS
+SMTP_PASS=

@@ -1,12 +1,45 @@
-// Cloudflare Workers settings for the static site (https://healthylife-labs-in.healthylifelabsin.workers.dev).
+// Cloudflare Workers settings (https://healthylife-labs-in.healthylifelabsin.workers.dev).
+// The website is served from the files in this folder; only /api/* runs the booking code in src/worker.js.
 // "name" must stay the same as the Worker's name in the Cloudflare dashboard.
 {
   "name": "healthylife-labs-in",
+  "main": "src/worker.js",
   "compatibility_date": "2025-12-01",
+  "compatibility_flags": ["nodejs_compat"],   // needed by worker-mailer (sends the emails)
   "assets": {
     // the whole folder is the website, minus what .assetsignore lists (server code, docs, package files)
     "directory": ".",
+    "binding": "ASSETS",
     // unknown addresses get 404.html (with a 404 status) instead of an empty page
-    "not_found_handling": "404-page"
-  }
+    "not_found_handling": "404-page",
+    // only these addresses run the Worker; every other request is a plain file (fast, and free)
+    "run_worker_first": ["/api/*"]
+  },
+  // Bookings, call backs. Create it once with:  npx wrangler d1 create healthylife-db
+  // then paste the database_id it prints below, and create the tables with:
+  //   npx wrangler d1 migrations apply healthylife-db --remote
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "healthylife-db",
+      "database_id": "PASTE-DATABASE-ID-HERE",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Public settings. The Gmail App Password is a secret, never written here:
+  //   npx wrangler secret put SMTP_PASS
+  "vars": {
+    "BRAND_NAME": "HealthyLife labs.in",
+    "MAIL_NAME": "HealthyLife Labs",
+    "BOOKINGS_EMAIL_TO": "healthylifepathlabs@gmail.com",
+    "CONTACT_PHONE": "+91 72497 03817",
+    "CONTACT_EMAIL": "healthylifepathlabs@gmail.com",
+    "SMTP_HOST": "smtp.gmail.com",
+    "SMTP_PORT": "465",
+    "SMTP_SECURE": "true",
+    "SMTP_USER": "healthylifepathlabs@gmail.com",
+    "BOOKINGS_PER_HOUR": "10"
+  },
+  // errors (for example an email that could not be sent) show under Workers > healthylife-labs-in > Logs
+  "observability": { "enabled": true }
 }

@@ -1,0 +1,12 @@
+// Cloudflare Workers settings for the static site (https://healthylife-labs-in.healthylifelabsin.workers.dev).
+// "name" must stay the same as the Worker's name in the Cloudflare dashboard.
+{
+  "name": "healthylife-labs-in",
+  "compatibility_date": "2025-12-01",
+  "assets": {
+    // the whole folder is the website, minus what .assetsignore lists (server code, docs, package files)
+    "directory": ".",
+    // unknown addresses get 404.html (with a 404 status) instead of an empty page
+    "not_found_handling": "404-page"
+  }
+}

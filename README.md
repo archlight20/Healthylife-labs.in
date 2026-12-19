@@ -4,7 +4,7 @@ Diagnostic lab test and health package booking website for **HealthyLife Labs** 
 
 ## Features
 
-- **Test & package catalogue (`index.html`, `assets/data/tests.js`):** Searchable catalogue of 3,029 diagnostic tests and health packages with categories, conditions, and flat 30% discount pricing.
+- **Test & package catalogue (`index.html`, `assets/data/tests.js`):** Searchable catalogue of 3,028 diagnostic tests and health packages with categories, conditions, and flat 30% discount pricing.
 - **Multi-step booking flow (`book.html`):** Test selection, patient details (including optional height and weight), home sample collection or lab visit, date/time slot selection, and booking cancellation.
 - **WhatsApp-first confirmation:** Generates a booking ID (`HL-YYMMDD-XXXXXX`) and opens a pre-filled WhatsApp message to the lab (`+91 72497 03817`) for both new bookings and cancellations.
 - **Node.js + Express backend (`server/server.js`):**
@@ -22,6 +22,8 @@ Diagnostic lab test and health package booking website for **HealthyLife Labs** 
 ├── intro.html          # Standalone intro animation page
 ├── 404.html            # Custom 404 error page
 ├── _headers            # Static hosting security & caching headers
+├── wrangler.jsonc      # Cloudflare Workers settings (Worker name, 404 page)
+├── .assetsignore       # Files Cloudflare must not publish (server code, docs, package files)
 ├── server/
 │   └── server.js       # Express server & booking/cancellation/payment APIs
 ├── assets/
@@ -67,6 +69,13 @@ Diagnostic lab test and health package booking website for **HealthyLife Labs** 
 - `POST /api/bookings/:id/cancel` — Cancel an upcoming booking (verified by booking ID + mobile number)
 - `POST /api/callback` — "Get a call back" request from the home page (saved to `data/callbacks.json` and emailed to the lab)
 - `POST /api/orders`, `POST /api/payments/verify`, `POST /api/razorpay/webhook` — Optional Razorpay endpoints (active only when Razorpay keys are configured)
+
+## Deploying to Cloudflare Workers
+
+The live site is static: Cloudflare serves the HTML and `assets/` only, and `/api/*` is not available there, so bookings, cancellations and call-back requests are saved in the visitor's browser and sent to the lab on WhatsApp.
+
+- `wrangler.jsonc` publishes this folder and serves `404.html` for unknown addresses. Its `name` must match the Worker's name in the Cloudflare dashboard.
+- `.assetsignore` keeps `server/`, `docs/`, `package*.json`, `README.md` and `.env*` off the live site. Add any new private file there.
 
 ## Configuration (`.env`)
 

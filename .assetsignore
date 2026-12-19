@@ -1,0 +1,18 @@
+# Files Cloudflare (wrangler deploy) must NOT publish as part of the website. Same syntax as .gitignore.
+# The live site is static: the Node server, its settings and the project docs stay private.
+# Folders start with "/" so only the top-level ones match (a bare "data/" would also hide assets/data/).
+.git
+.wrangler
+.impeccable
+/node_modules
+/server/
+/data/
+/docs/
+.env
+.env.*
+.gitignore
+.assetsignore
+wrangler.jsonc
+package.json
+package-lock.json
+README.md

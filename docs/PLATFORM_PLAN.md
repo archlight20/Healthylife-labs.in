@@ -1,6 +1,6 @@
 # HealthyLife Labs: platform plan
 
-Built from the Healthians functional reference. Healthians is used only as a model for features and business flow. HealthyLife keeps its own brand, design and content.
+Built around how home-collection lab booking works. HealthyLife keeps its own brand, design and content.
 
 ## 1. Where we are today
 

@@ -7,6 +7,7 @@
  * - POST /api/bookings          books without online payment (payable at collection), saves, sends emails
  * - POST /api/payments/verify     verifies the Razorpay checkout signature, marks the booking paid, sends emails
  * - POST /api/razorpay/webhook    same confirmation via Razorpay webhook (covers a closed browser tab)
+ * - POST /api/callback            "Get a call back" request from the home page: saved and emailed to the lab
  * Emails go out exactly once per booking, only after the payment is verified.
  */
 
@@ -500,7 +501,7 @@ const cspFor = secure => [
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: ${RZP}`,
   "font-src 'self'",
-  `connect-src 'self' ${RZP}`,
+  `connect-src 'self' ${RZP} https://api.bigdatacloud.net https://api.postalpincode.in`,   // area name for the home page location box (device location or pincode)
   `frame-src 'self' ${RZP}`,              // the intro preview page shows the site in a frame
   "object-src 'none'",
   "base-uri 'self'",
@@ -525,7 +526,7 @@ app.use((req, res, next) => {
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     'X-Frame-Options': 'SAMEORIGIN',
     'Content-Security-Policy': cspFor(req.secure),
-    'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), usb=(), payment=(self "https://api.razorpay.com" "https://checkout.razorpay.com")',
+    'Permissions-Policy': 'camera=(), microphone=(), geolocation=(self), usb=(), payment=(self "https://api.razorpay.com" "https://checkout.razorpay.com")',
     'Cross-Origin-Opener-Policy': 'same-origin-allow-popups'
   });
   if (req.secure) res.set('Strict-Transport-Security', 'max-age=31536000');   // browsers then refuse plain http for a year
@@ -701,6 +702,88 @@ app.post('/api/payments/verify', async (req, res) => {
       emailed: bk.emailed || [], paymentId: bk.payment.paymentId
     }
   });
+});
+
+/* ---------------- Call back requests ----------------
+   The home page's "Get a call back" forms: a mobile number (and, from the larger form, a name and
+   what it is about). Saved in callbacks.json and emailed to the lab, who then phone the person. */
+const CB_FILE = path.join(CFG.dataDir, 'callbacks.json');
+const CALLBACK_KINDS = { booking: 'New booking', support: 'Support query' };
+const CALLBACKS_PER_HOUR = 5;          // per visitor
+const CALLBACK_REPEAT = 30 * 60e3;     // the same number asking again within 30 minutes is not emailed twice
+const callbackHits = new Map();
+function callbackAllowed(ip) {
+  const now = Date.now();
+  const list = (callbackHits.get(ip) || []).filter(t => now - t < 60 * 60e3);
+  if (list.length >= CALLBACKS_PER_HOUR) { callbackHits.set(ip, list); return false; }
+  list.push(now);
+  callbackHits.set(ip, list);
+  if (callbackHits.size > 5000) for (const [k, v] of callbackHits) if (!v.some(t => now - t < 60 * 60e3)) callbackHits.delete(k);
+  return true;
+}
+async function readCallbacks() {
+  try { return JSON.parse(await fsp.readFile(CB_FILE, 'utf8')); } catch (e) { return []; }
+}
+async function writeCallbacks(list) {
+  await fsp.mkdir(CFG.dataDir, { recursive: true });
+  const tmp = CB_FILE + '.tmp';
+  await fsp.writeFile(tmp, JSON.stringify(list.slice(-5000), null, 2));   // keep the latest 5,000
+  await fsp.rename(tmp, CB_FILE);
+}
+function callbackEmail(c) {
+  const rows = [
+    ['About', CALLBACK_KINDS[c.kind]],
+    ['Name', c.name || '— (not given)'],
+    ['Mobile', '+91 ' + c.phone.slice(0, 5) + ' ' + c.phone.slice(5)],
+    ['Asked at', istTime(c.at)]
+  ];
+  const text = [`Call back request — please phone this person.`, '', ...rows.map(([k, v]) => `${k}: ${v}`), '', `Sent from the "Get a call back" form on ${CFG.brand}.`].join('\n');
+  const html = `<div style="font-family:Arial,Helvetica,sans-serif;color:#253858;max-width:520px">
+  <h2 style="margin:0 0 6px;font-size:20px">Call back request</h2>
+  <p style="margin:0 0 16px;color:#6D787D">Please phone this person.</p>
+  <table style="border-collapse:collapse;width:100%;font-size:15px">${rows.map(([k, v]) => `<tr><td style="padding:8px 12px 8px 0;color:#6D787D;white-space:nowrap;vertical-align:top">${esc(k)}</td><td style="padding:8px 0;font-weight:600">${k === 'Mobile' ? `<a href="tel:+91${esc(c.phone)}" style="color:#007076">${esc(v)}</a>` : esc(v)}</td></tr>`).join('')}</table>
+  <p style="margin:18px 0 0;font-size:13px;color:#6D787D">Sent from the "Get a call back" form on ${esc(CFG.brand)}.</p>
+</div>`;
+  return { text, html };
+}
+
+app.post('/api/callback', async (req, res) => {
+  const body = req.body || {};
+  const phone = String(body.phone || '').replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
+  const name = String(body.name || '').replace(/\s+/g, ' ').trim();
+  const kind = body.kind === 'support' ? 'support' : 'booking';
+  const errs = [];
+  if (!/^[6-9]\d{9}$/.test(phone)) errs.push('phone');
+  if (name && (name.length < 2 || name.length > 80)) errs.push('name');
+  if (errs.length) return res.status(400).json({ error: 'invalid', fields: errs, message: errs[0] === 'phone' ? 'Please enter a valid 10-digit mobile number.' : 'Please enter your name (2 to 80 letters).' });
+  if (!callbackAllowed(req.ip || 'unknown')) {
+    return res.status(429).json({ error: 'too_many', message: `Several call backs have been asked for from this connection in the last hour. Please WhatsApp or call us on ${CFG.contactPhone}.` });
+  }
+  const c = { id: 'CB-' + crypto.randomBytes(4).toString('hex').toUpperCase(), at: new Date().toISOString(), kind, phone, name, consent: body.consent === true };
+  const repeat = await serial(async () => {
+    const all = await readCallbacks();
+    const prev = all.slice().reverse().find(x => x.phone === phone && Date.now() - Date.parse(x.at) < CALLBACK_REPEAT);
+    if (prev && prev.emailed) return prev;      // already with the lab: do not email again
+    all.push(c);
+    await writeCallbacks(all);
+    return null;
+  });
+  if (repeat) return res.json({ ok: true, repeat: true, emailed: true });
+  let emailed = false;
+  if (CFG.mailTo) {
+    try {
+      const m = callbackEmail(c);
+      emailed = await sendMail({ to: CFG.mailTo, subject: `Call back request — ${c.name || 'no name'}, ${phone} (${CALLBACK_KINDS[kind]})`, text: m.text, html: m.html });
+    } catch (e) { console.error('[mail] call back email failed for', c.id, e.message || e); }
+  }
+  if (emailed) {
+    await serial(async () => {
+      const all = await readCallbacks();
+      const x = all.find(y => y.id === c.id);
+      if (x) { x.emailed = true; await writeCallbacks(all); }
+    });
+  }
+  res.json({ ok: true, emailed });
 });
 
 app.use('/api', (req, res) => res.status(404).json({ error: 'not_found' }));

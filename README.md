@@ -65,8 +65,10 @@ Diagnostic lab test and health package booking website for **HealthyLife Labs** 
 - `GET /api/config` — Public client configuration
 - `POST /api/bookings` — Create a pay-at-collection booking
 - `POST /api/bookings/:id/cancel` — Cancel an upcoming booking (verified by booking ID + mobile number)
+- `POST /api/callback` — "Get a call back" request from the home page (saved to `data/callbacks.json` and emailed to the lab)
 - `POST /api/orders`, `POST /api/payments/verify`, `POST /api/razorpay/webhook` — Optional Razorpay endpoints (active only when Razorpay keys are configured)
 
 ## Configuration (`.env`)
 
 See [.env.example](.env.example) for all available environment variables (`PORT`, `BRAND_NAME`, `CONTACT_PHONE`, `BOOKINGS_EMAIL_TO`, `SMTP_*`, and optional `RAZORPAY_*`). Never commit `.env` or `data/`.
+
